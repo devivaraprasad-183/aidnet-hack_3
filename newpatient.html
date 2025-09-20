@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AIDNET — Patient Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1976d2;
+      --secondary: #43a047;
+      --gradient: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+      --background: #f5f7fa;
+      --card: #fff;
+      --text: #222;
+      --muted: #666;
+      --accent: #ffb300;
+      --shadow: 0 8px 32px #1976d250;
+      --glass: rgba(255,255,255,0.7);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .split {
+      display: flex;
+      min-height: 100vh;
+    }
+    .split-left {
+      flex: 1.2;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .split-left::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/diagmonds-light.png');
+      opacity: 0.18;
+      z-index: 1;
+    }
+    .split-left img {
+      max-width: 80%;
+      height: auto;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      animation: float 6s ease-in-out infinite;
+      z-index: 2;
+      position: relative;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    .split-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      min-width: 340px;
+      padding: 2rem 0;
+    }
+    .form-container {
+      background: var(--glass);
+      border-radius: 22px;
+      box-shadow: 0 8px 32px #1976d230;
+      padding: 2.7rem 2.2rem 2.2rem 2.2rem;
+      width: 100%;
+      max-width: 470px;
+      animation: fadeIn 0.8s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backdrop-filter: blur(7px);
+      border: 1.5px solid #e3eaf2;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+    .logo img {
+      width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 2px 8px #43a04730;
+    }
+    .logo-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 8px #1976d220;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--secondary);
+      font-family: 'Montserrat', Arial, sans-serif;
+      letter-spacing: 0.5px;
+    }
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    label {
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+      letter-spacing: 0.1px;
+    }
+    input[type="email"], input[type="text"], input[type="password"], input[type="number"], input[type="tel"], select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid #cfd8dc;
+      font-size: 1rem;
+      background: #f8fafc;
+      color: var(--text);
+      transition: border 0.3s, box-shadow 0.3s;
+      outline: none;
+      margin-bottom: 0.1rem;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px #1976d230;
+      background: #fff;
+    }
+    .register-btn {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 1.05rem 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      box-shadow: 0 4px 16px #43a04730;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .register-btn:hover, .register-btn:focus {
+      background: linear-gradient(135deg, #43a047 0%, #1976d2 100%);
+      transform: scale(1.045);
+      box-shadow: 0 8px 32px #1976d250;
+    }
+    .form-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+      margin-top: 1.1rem;
+      font-size: 0.98rem;
+    }
+    .form-links a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s;
+      align-self: flex-start;
+      font-weight: 600;
+    }
+    .form-links a:last-child {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .form-links a:hover, .form-links a:focus {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .switch-role {
+      margin-top: 1.7rem;
+      text-align: center;
+    }
+    .switch-role button {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 0.7rem 1.8rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.2px;
+      margin-top: 0.3rem;
+    }
+    .switch-role button:hover, .switch-role button:focus {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 12px #1976d230;
+    }
+    .otp-row {
+      display:flex;gap:0.5rem;align-items:center;
+    }
+    .otp-row button {
+      background: var(--accent);
+      color: #222;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 8px #ffb30030;
+    }
+    .otp-row button:hover, .otp-row button:focus {
+      background: #ffd54f;
+      color: var(--primary);
+    }
+    .divider {
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, #1976d2 0%, #43a047 100%);
+      margin: 1.2rem 0 1.1rem 0;
+      border-radius: 2px;
+      opacity: 0.13;
+    }
+    @media (max-width: 900px) {
+      .split { flex-direction: column; }
+      .split-left, .split-right { flex: unset; min-width: unset; width: 100%; }
+      .split-left { min-height: 220px; padding: 2rem 0; }
+      .split-right { padding: 2rem 0; }
+      .form-container { max-width: 98vw; }
+    }
+    footer {
+      background: #1976d2;
+      color: #fff;
+      text-align: center;
+      padding: 1.2rem 0 0.7rem 0;
+      font-size: 1rem;
+      margin-top: auto;
+      box-shadow: 0 -2px 12px #1976d230;
+    }
+    footer a {
+      color: #fff;
+      margin: 0 0.7rem;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    footer a:hover, footer a:focus { color: var(--accent); }
+  </style>
+</head>
+<body>
+<div class="split">
+  <div class="split-left">
+    <img src="https://img.freepik.com/free-vector/medical-team-concept-illustration_114360-5167.jpg?w=700" alt="Patient Registration Illustration" />
+  </div>
+  <div class="split-right">
+    <div class="form-container">
+      <div class="logo">
+        <img src="logo.png" alt="AIDNET Logo">
+        <span class="logo-title">AIDNET</span>
+      </div>
+      <h2>Patient Registration</h2>
+      <div class="divider"></div>
+      <form autocomplete="on">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password" required>
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required>
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+        <label for="otp">Mobile OTP</label>
+        <div class="otp-row">
+          <input type="text" id="otp" name="otp" placeholder="Enter OTP" style="flex:1;">
+          <button type="button">Send OTP</button>
+        </div>
+        <label for="govid">Upload Government ID (Aadhaar/PAN)</label>
+        <input type="file" id="govid" name="govid" accept="image/*,.pdf" required>
+        <label for="security-question">Security Question</label>
+        <select id="security-question" name="security-question" required>
+          <option value="">--Select a question--</option>
+          <option value="pet">What is your first pet's name?</option>
+          <option value="school">What is the name of your first school?</option>
+          <option value="city">In what city were you born?</option>
+          <option value="mother">What is your mother's maiden name?</option>
+        </select>
+        <input type="text" id="security-answer" name="security-answer" placeholder="Your answer" required>
+        <label for="terms" style="display:flex;align-items:center;gap:0.5rem;margin-top:0.7rem;">
+          <input type="checkbox" id="terms" name="terms" required style="width:18px;height:18px;"> I agree to the <a href="terms.html" target="_blank" style="color:var(--primary);text-decoration:underline;">Terms & Privacy Policy</a>
+        </label>
+        <button type="submit" class="register-btn">Register</button>
+        <div class="form-links">
+          <a href="patient.html">Already registered? Login as Patient</a>
+        </div>
+      </form>
+      <div class="switch-role">
+        <span>or</span><br>
+        <button onclick="window.location.href='newdoctor.html'">Register as Doctor</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <a href="home_main.html">Home</a> |
+  <a href="mailto:devivaraprasda1350m@gmail.com">Contact</a>
+  <div style="margin-top:0.5rem; font-size:0.95rem;">&copy; 2025 AIDNET. All rights reserved.</div>
+</footer>
+<script>
+// Subtle animation for form-container on load
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('.form-container').style.boxShadow = '0 8px 32px #1976d250';
+});
+// Button ripple effect
+const buttons = document.querySelectorAll('button');
+buttons.forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const circle = document.createElement('span');
+    circle.className = 'ripple';
+    circle.style.left = e.offsetX + 'px';
+    circle.style.top = e.offsetY + 'px';
+    this.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
+  });
+});
+</script>
+<style>
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background-color: rgba(25, 118, 210, 0.25);
+  pointer-events: none;
+  z-index: 10;
+  width: 100px;
+  height: 100px;
+  left: 50%;
+  top: 50%;
+  margin-left: -50px;
+  margin-top: -50px;
+}
+@keyframes ripple {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+</style>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About AIDNET – Bridging the Healthcare Gap in Rural Areas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1976d2;
+      --secondary: #43a047;
+      --gradient: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+      --background: #f5f7fa;
+      --card: #fff;
+      --text: #222;
+      --muted: #666;
+      --accent: #ffb300;
+      --shadow: 0 8px 32px #1976d250;
+      --glass: rgba(255,255,255,0.7);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    header.hero {
+      background: var(--gradient);
+      color: #fff;
+      padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero h1 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.7rem;
+      font-weight: 900;
+      margin-bottom: 1.1rem;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 12px #1976d250;
+      animation: fadeInDown 1s;
+    }
+    header.hero p {
+      font-size: 1.32rem;
+      font-weight: 500;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.96;
+      animation: fadeIn 1.5s;
+      line-height: 1.7;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.2rem 2.2rem 1.2rem;
+      animation: fadeIn 1.2s;
+    }
+    .section-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      text-align: center;
+      letter-spacing: 0.7px;
+    }
+    .overview-list {
+      list-style: none;
+      margin: 1.2rem 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .overview-list li {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.3rem 1.7rem;
+      min-width: 240px;
+      font-size: 1.13rem;
+      color: var(--muted);
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeIn 1.2s;
+      line-height: 1.7;
+    }
+    .overview-list li b {
+      color: var(--primary);
+      font-size: 1.08rem;
+    }
+    .overview-list li:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 32px #1976d250;
+      color: var(--primary);
+    }
+    .problem-solution {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .problem, .solution {
+      flex: 1 1 340px;
+      background: var(--glass);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 2.1rem 1.7rem 1.5rem 1.7rem;
+      min-width: 320px;
+      max-width: 500px;
+      animation: slideIn 1.2s;
+      line-height: 1.7;
+    }
+    .problem h3, .solution h3 {
+      font-size: 1.32rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--secondary);
+      margin-bottom: 0.7rem;
+      font-weight: 900;
+    }
+    .problem ul, .solution ul {
+      margin-left: 1.1rem;
+      color: var(--muted);
+      font-size: 1.13rem;
+      margin-bottom: 0.2rem;
+    }
+    .problem ul li, .solution ul li {
+      margin-bottom: 0.5rem;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.7rem;
+      justify-content: center;
+      margin-top: 2.2rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.7rem 1.2rem 1.2rem 1.2rem;
+      min-width: 220px;
+      max-width: 270px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeIn 1.2s;
+      line-height: 1.6;
+    }
+    .feature-card:hover {
+      transform: translateY(-7px) scale(1.04);
+      box-shadow: 0 8px 32px #1976d250;
+      color: var(--primary);
+    }
+    .feature-icon {
+      font-size: 2.7rem;
+      margin-bottom: 0.7rem;
+      color: var(--primary);
+      display: block;
+      animation: fadeIn 1.2s;
+    }
+    .feature-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: var(--secondary);
+    }
+    .feature-desc {
+      color: var(--muted);
+      font-size: 1.07rem;
+    }
+    .future-scope {
+      margin-top: 2.2rem;
+      background: var(--glass);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.9rem 1.5rem 1.2rem 1.5rem;
+      animation: fadeIn 1.2s;
+      line-height: 1.7;
+    }
+    .future-scope h3 {
+      color: var(--primary);
+      font-size: 1.22rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin-bottom: 0.7rem;
+      font-weight: 900;
+    }
+    .future-scope ul {
+      margin-left: 1.1rem;
+      color: var(--muted);
+      font-size: 1.13rem;
+    }
+    .future-scope ul li {
+      margin-bottom: 0.5rem;
+    }
+    .team-section {
+      margin-top: 2.2rem;
+      text-align: center;
+    }
+    .team-title {
+      font-size: 1.38rem;
+      color: var(--secondary);
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      margin-bottom: 1.1rem;
+    }
+    .team-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.2rem 1.2rem 1rem 1.2rem;
+      min-width: 170px;
+      max-width: 210px;
+      text-align: center;
+      animation: fadeIn 1.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
+      line-height: 1.5;
+    }
+    .team-card:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 8px 32px #1976d250;
+      color: var(--primary);
+    }
+    .team-role {
+      color: var(--primary);
+      font-size: 1.07rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+    .team-name {
+      color: var(--muted);
+      font-size: 1.13rem;
+      font-weight: 700;
+    }
+    .cta-section {
+      margin: 2.5rem auto 0 auto;
+      text-align: center;
+      background: var(--gradient);
+      color: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 2.2rem 1.2rem 1.7rem 1.2rem;
+      max-width: 700px;
+      animation: fadeIn 1.2s;
+      line-height: 1.7;
+    }
+    .cta-section h2 {
+      font-size: 1.8rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      margin-bottom: 1.1rem;
+      color: #fff;
+      text-shadow: 0 2px 12px #1976d250;
+    }
+    .cta-btns {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-btns button {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.13rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 12px #1976d220;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      letter-spacing: 0.2px;
+    }
+    .cta-btns button:hover, .cta-btns button:focus {
+      background: var(--primary);
+      color: #fff;
+      transform: scale(1.05);
+    }
+    @media (max-width: 900px) {
+      .problem-solution, .features, .team-cards, .cta-btns {
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+      }
+      .section, .future-scope, .cta-section {
+        padding: 1.2rem 0.5rem;
+      }
+    }
+    footer {
+      background: #1976d2;
+      color: #fff;
+      text-align: center;
+      padding: 1.2rem 0 0.7rem 0;
+      font-size: 1rem;
+      margin-top: 2.5rem;
+      box-shadow: 0 -2px 12px #1976d230;
+    }
+    footer a {
+      color: #fff;
+      margin: 0 0.7rem;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    footer a:hover, footer a:focus { color: var(--accent); }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <h1>About AIDNET – Bridging the Healthcare Gap in Rural Areas</h1>
+  <p>AIDNET is a digital healthcare platform designed to connect doctors and rural patients, making quality medical care accessible to everyone, everywhere. We empower communities by providing secure access to medical expertise, digital prescriptions, and medicine ordering—anytime, anywhere.</p>
+</header>
+<section class="section" id="overview">
+  <div class="section-title">Project Overview</div>
+  <ul class="overview-list">
+    <li><b>What is AIDNET?</b><br>AIDNET is a secure online platform that connects doctors and rural patients, enabling digital healthcare access and communication.</li>
+    <li><b>Why is it needed?</b><br>Millions in rural regions face barriers to timely medical care due to distance, lack of doctors, and limited infrastructure. AIDNET bridges this gap.</li>
+    <li><b>How does it work?</b><br>Doctors upload prescriptions → Patients access & order medicine online → Guests can explore available features and services.</li>
+  </ul>
+</section>
+<section class="section" id="problem-solution">
+  <div class="section-title">Problem & Solution</div>
+  <div class="problem-solution">
+    <div class="problem">
+      <h3>Problem in Rural Healthcare</h3>
+      <ul>
+        <li>Shortage of doctors in villages</li>
+        <li>Long, costly travel for basic medical help</li>
+        <li>No access to digital prescriptions or records</li>
+        <li>Difficulty in ordering and receiving medicines</li>
+      </ul>
+    </div>
+    <div class="solution">
+      <h3>Solution by AIDNET</h3>
+      <ul>
+        <li>Digital accounts for patients & doctors</li>
+        <li>Doctors upload prescriptions online</li>
+        <li>Patients access prescriptions anytime, anywhere</li>
+        <li>Order medicines online, delivered locally</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section" id="features">
+  <div class="section-title">Features Highlight</div>
+  <div class="features">
+    <div class="feature-card">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-title">Secure Login</div>
+      <div class="feature-desc">Patients & Doctors sign in with OTP and file verification for safety.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📄</span>
+      <div class="feature-title">Prescription Upload & Access</div>
+      <div class="feature-desc">Doctors upload, patients access and download prescriptions digitally.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💊</span>
+      <div class="feature-title">Medicine Ordering</div>
+      <div class="feature-desc">Order medicines online and get them delivered to your village.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">👤</span>
+      <div class="feature-title">Guest Demo Mode</div>
+      <div class="feature-desc">Explore AIDNET features as a guest without registration.</div>
+    </div>
+  </div>
+</section>
+<section class="section future-scope" id="future-scope">
+  <h3>Future Scope</h3>
+  <ul>
+    <li>AI-driven health tips and reminders for patients</li>
+    <li>Online video consultations with doctors</li>
+    <li>Hospital finder and ambulance integration</li>
+    <li>Multi-language support for rural communities</li>
+  </ul>
+</section>
+<section class="section team-section" id="team">
+  <div class="team-title">Our Team / Hackathon Squad</div>
+  <div class="team-cards">
+    <div class="team-card">
+      <div class="team-role">Doctor</div>
+      <div class="team-name">Y.Devi Vara Prasad</div>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Developer</div>
+      <div class="team-name">Rahul Verma</div>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Designer</div>
+      <div class="team-name">Sidhu</div>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Mentor</div>
+      <div class="team-name">Prof. S. Kumar</div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <h2>Be part of the change – Join AIDNET as Doctor, Patient, or Guest.</h2>
+  <div class="cta-btns">
+    <button onclick="window.location.href='newdoctor.html'">Join as Doctor</button>
+    <button onclick="window.location.href='newpatient.html'">Join as Patient</button>
+    <button onclick="window.location.href='guest.html'">Explore as Guest</button>
+  </div>
+</section>
+<footer>
+  <a href="home_main.html">Home</a> |
+  <a href="mailto:devivaraprasda1350m@gmail.com">Contact</a>
+  <div style="margin-top:0.5rem; font-size:0.95rem;">&copy; 2025 AIDNET. All rights reserved.</div>
+</footer>
+<script>
+// Smooth scroll fade-in/slide-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'none';
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.section, .future-scope, .team-card, .feature-card, .cta-section').forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(40px)';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

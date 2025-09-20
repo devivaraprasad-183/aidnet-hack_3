@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIDNET – Terms & Conditions & Privacy Policy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; font-family: 'Poppins', sans-serif;
+    background: #e8f5e9;
+    color: #004d40;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: #00796b;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  a:hover, a:focus {
+    color: #004d40;
+    outline: none;
+    text-decoration: underline;
+  }
+  header {
+    background: linear-gradient(135deg, #004d40, #00796b);
+    color: white;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: 1.2px;
+    user-select: none;
+    box-shadow: 0 4px 10px rgb(0 77 64 / 0.4);
+  }
+  main {
+    flex-grow: 1;
+    max-width: 1100px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .last-updated {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #00796b;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  /* Tabs container */
+  .tabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 3px solid #00796b;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+    color: #004d40;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+  .tab-btn[aria-selected="true"] {
+    border-color: #00796b;
+    color: #00796b;
+    outline: none;
+  }
+  .tab-btn:focus {
+    outline-offset: 3px;
+    outline: 3px solid #a5d6a7;
+  }
+  /* Content sections */
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 12px 30px rgb(0 77 64 / 0.15);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .card-icon {
+    position: absolute;
+    top: 2rem;
+    right: 2.5rem;
+    font-size: 3.5rem;
+    color: #00796b;
+    opacity: 0.15;
+    user-select: none;
+  }
+  h2.section-title {
+    color: #00796b;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #00796b;
+    padding-bottom: 0.3rem;
+    max-width: max-content;
+  }
+  ul {
+    margin-left: 1.5rem;
+    color: #004d40;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  ul li {
+    margin-bottom: 0.6rem;
+  }
+  p {
+    margin-bottom: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  /* Smooth scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Footer */
+  footer {
+    background: linear-gradient(135deg, #004d40, #00796b);
+    color: #a5d6a7;
+    padding: 1.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    box-shadow: 0 -4px 10px rgb(0 77 64 / 0.4);
+  }
+  footer nav a {
+    margin: 0 0.75rem;
+    font-weight: 600;
+  }
+  footer nav a:hover,
+  footer nav a:focus {
+    color: #c8e6c9;
+    outline: none;
+    text-decoration: underline;
+  }
+  /* Responsive */
+  @media (max-width: 900px) {
+    .tabs {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      flex: 1 1 45%;
+      text-align: center;
+      font-size: 1rem;
+      padding: 0.5rem 0.5rem;
+    }
+    main {
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+    }
+    .card {
+      padding: 1.5rem 1.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  AIDNET – Terms & Conditions & Privacy Policy
+</header>
+<main>
+  <div class="last-updated" aria-live="polite" aria-atomic="true">Last Updated: June 15, 2024</div>
+  <div role="tablist" aria-label="Terms and Privacy Tabs" class="tabs">
+    <button role="tab" aria-selected="true" aria-controls="terms-panel" id="terms-tab" tabindex="0" class="tab-btn">Terms &amp; Conditions</button>
+    <button role="tab" aria-selected="false" aria-controls="privacy-panel" id="privacy-tab" tabindex="-1" class="tab-btn">Privacy Policy</button>
+  </div>
+
+  <section id="terms-panel" role="tabpanel" tabindex="0" aria-labelledby="terms-tab" class="tab-content active">
+    <article class="card" aria-label="User  Responsibilities">
+      <div class="card-icon" aria-hidden="true">📜</div>
+      <h2 class="section-title">User  Responsibilities</h2>
+      <ul>
+        <li><strong>Patients:</strong> Provide accurate medical information and use the platform responsibly.</li>
+        <li><strong>Doctors:</strong> Upload only genuine prescriptions and maintain professional conduct.</li>
+        <li><strong>Guest Users:</strong> Use the platform respectfully and do not misuse access.</li>
+      </ul>
+    </article>
+    <article class="card" aria-label="Restrictions">
+      <div class="card-icon" aria-hidden="true">🚫</div>
+      <h2 class="section-title">Restrictions</h2>
+      <ul>
+        <li>No submission or use of fake prescriptions.</li>
+        <li>Prohibited from misusing the platform for unauthorized purposes.</li>
+      </ul>
+    </article>
+    <article class="card" aria-label="Service Limitations">
+      <div class="card-icon" aria-hidden="true">⚠️</div>
+      <h2 class="section-title">Service Limitations</h2>
+      <p>AIDNET provides a digital platform for healthcare access and prescription management. It is not an emergency service and should not be used as such.</p>
+    </article>
+    <article class="card" aria-label="Account Usage Rules">
+      <div class="card-icon" aria-hidden="true">🔐</div>
+      <h2 class="section-title">Account Usage Rules</h2>
+      <ul>
+        <li>Users must keep their login credentials confidential.</li>
+        <li>Accounts are for personal use only and must not be shared.</li>
+        <li>Any suspicious activity should be reported immediately.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="privacy-panel" role="tabpanel" tabindex="0" aria-labelledby="privacy-tab" class="tab-content" hidden>
+    <article class="card" aria-label="Data Collection">
+      <div class="card-icon" aria-hidden="true">🗂️</div>
+      <h2 class="section-title">Data Collection</h2>
+      <ul>
+        <li>Basic user information such as name, email, and phone number.</li>
+        <li>Login credentials for account access.</li>
+        <li>Prescription uploads and medical history data.</li>
+      </ul>
+    </article>
+    <article class="card" aria-label="Data Usage">
+      <div class="card-icon" aria-hidden="true">📡</div>
+      <h2 class="section-title">Data Usage</h2>
+      <p>Collected data is used solely to facilitate communication between patients and doctors and to provide healthcare services. Data is not shared with third parties without consent.</p>
+    </article>
+    <article class="card" aria-label="Security Commitment">
+      <div class="card-icon" aria-hidden="true">🛡️</div>
+      <h2 class="section-title">Security Commitment</h2>
+      <p>AIDNET employs encryption, secure local storage, and trusted cloud services (e.g., Firebase) to protect your data.</p>
+    </article>
+    <article class="card" aria-label="User  Rights">
+      <div class="card-icon" aria-hidden="true">⚖️</div>
+      <h2 class="section-title">User  Rights</h2>
+      <ul>
+        <li>Access your personal data anytime.</li>
+        <li>Request deletion or updates to your information.</li>
+        <li>Contact support for any privacy concerns.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+<footer>
+  <nav aria-label="Footer navigation">
+    <a href="#" tabindex="0">Home</a> |
+    <a href="#" tabindex="0">Contact</a> |
+    <a href="#" tabindex="0">About</a>
+  </nav>
+  <p style="margin-top:0.5rem;">© 2024 AIDNET. All rights reserved.</p>
+</footer>
+
+<script>
+  // Tab switching logic with accessibility
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Deselect all tabs
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('tabindex', '-1');
+      });
+      // Hide all panels
+      panels.forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('hidden', '');
+      });
+      // Select clicked tab
+      tab.setAttribute('aria-selected', 'true');
+      tab.setAttribute('tabindex', '0');
+      // Show associated panel
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.classList.add('active');
+      panel.removeAttribute('hidden');
+      panel.focus();
+    });
+  });
+
+  // Keyboard navigation for tabs (left/right arrows)
+  document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+    const currentIndex = Array.from(tabs).findIndex(t => t.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      let newIndex;
+      if (e.key === 'ArrowRight') {
+        newIndex = (currentIndex + 1) % tabs.length;
+      } else {
+        newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      }
+      tabs[newIndex].click();
+      tabs[newIndex].focus();
+    }
+  });
+</script>
+</body>
+</html>

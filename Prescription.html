@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AIDNET – Prescription History</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --primary: #1976d2;
+      --secondary: #43a047;
+      --background: #f5f7fa;
+      --card: #fff;
+      --text: #222;
+      --muted: #666;
+      --accent: #ffb300;
+      --shadow: 0 8px 32px #1976d250;
+      --active: #43a047;
+      --completed: #b0bec5;
+      --expired: #e53935;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+      color: #fff;
+      padding: 3rem 1.5rem 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 24px #1976d250;
+    }
+    header.hero h1 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin-bottom: 0.7rem;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 12px #1976d250;
+      animation: fadeInDown 1s;
+    }
+    header.hero p {
+      font-size: 1.18rem;
+      font-weight: 500;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.97;
+      animation: fadeIn 1.5s;
+      line-height: 1.7;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .container {
+      display: flex;
+      gap: 2.2rem;
+      max-width: 1200px;
+      margin: 2.5rem auto 2rem auto;
+      padding: 0 1.2rem;
+      align-items: flex-start;
+    }
+    .main-content {
+      flex: 2;
+      min-width: 0;
+    }
+    .sidebar {
+      flex: 1;
+      min-width: 270px;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.5rem 1.2rem 1.2rem 1.2rem;
+      margin-top: 0.5rem;
+      animation: fadeIn 1.2s;
+    }
+    .sidebar h3 {
+      color: var(--primary);
+      font-size: 1.13rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+    .analytics-chart {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(90deg, #43a04722 0%, #1976d222 100%);
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      padding: 0.7rem 0.5rem 0 0.5rem;
+    }
+    .bar {
+      flex: 1;
+      background: var(--primary);
+      border-radius: 6px 6px 0 0;
+      margin: 0 2px;
+      transition: height 0.7s;
+    }
+    .bar-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+    .top-meds {
+      margin-bottom: 1.2rem;
+    }
+    .top-meds li {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.01rem;
+      margin-bottom: 0.3rem;
+    }
+    .reminder-card {
+      background: linear-gradient(90deg, #43a047 0%, #1976d2 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 2px 12px #1976d220;
+      animation: fadeIn 1.2s;
+    }
+    .search-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: center;
+      animation: fadeIn 1.2s;
+    }
+    .search-filter-bar input, .search-filter-bar select {
+      padding: 0.7rem 1rem;
+      border-radius: 40px;
+      border: 2px solid #1976d2;
+      font-size: 1rem;
+      font-family: inherit;
+      margin-right: 0.2rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .search-filter-bar input:focus, .search-filter-bar select:focus {
+      border-color: #43a047;
+      box-shadow: 0 0 8px #43a04755;
+      outline: none;
+    }
+    .prescription-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      animation: fadeIn 1.2s;
+    }
+    .prescription-card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px #1976d220;
+      padding: 1.3rem 1.2rem 1.1rem 1.2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.2s;
+    }
+    .prescription-card:hover, .prescription-card:focus {
+      box-shadow: 0 8px 32px #1976d250;
+      transform: scale(1.02);
+      outline: none;
+    }
+    .prescription-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 0.7rem;
+    }
+    .doctor-name {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.13rem;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+    .doctor-name:hover { color: var(--secondary); }
+    .specialization {
+      color: var(--muted);
+      font-size: 1.01rem;
+      font-weight: 600;
+    }
+    .prescription-date {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-left: 1rem;
+      color: #fff;
+      background: var(--completed);
+      transition: background 0.2s;
+    }
+    .status-active { background: var(--active); }
+    .status-completed { background: var(--completed); }
+    .status-expired { background: var(--expired); }
+    .prescription-summary {
+      color: var(--secondary);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .expand-btn {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 1.3rem;
+      cursor: pointer;
+      margin-left: 0.7rem;
+      transition: color 0.2s;
+    }
+    .expand-btn:hover, .expand-btn:focus { color: var(--secondary); }
+    .prescription-details {
+      display: none;
+      margin-top: 0.7rem;
+      color: var(--text);
+      font-size: 1.01rem;
+      background: #f5f7fa;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      box-shadow: 0 2px 8px #1976d210;
+      animation: fadeIn 0.7s;
+    }
+    .prescription-card.expanded .prescription-details {
+      display: block;
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #1976d2 0%, #43a047 100%);
+      color: #fff;
+      border: none;
+      border-radius: 40px;
+      padding: 0.7rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.7rem;
+      box-shadow: 0 2px 12px #1976d220;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .download-btn:hover, .download-btn:focus {
+      background: linear-gradient(135deg, #43a047 0%, #1976d2 100%);
+      transform: scale(1.04);
+    }
+    /* Doctor Profile Popup */
+    .doctor-popup-bg {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(25, 118, 210, 0.18);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .doctor-popup-bg.active { display: flex; }
+    .doctor-popup {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px #1976d250;
+      padding: 2rem 2.2rem 1.5rem 2.2rem;
+      min-width: 320px;
+      max-width: 95vw;
+      animation: fadeIn 0.7s;
+      text-align: center;
+    }
+    .doctor-popup h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .doctor-popup .specialization {
+      color: var(--secondary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .doctor-popup .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--expired);
+      font-size: 1.5rem;
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      cursor: pointer;
+      font-weight: 900;
+      transition: color 0.2s;
+    }
+    .doctor-popup .close-btn:hover { color: var(--primary); }
+    @media (max-width: 900px) {
+      .container { flex-direction: column; gap: 1.5rem; }
+      .sidebar { margin-top: 0; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 0.2rem; }
+      .sidebar { min-width: 0; padding: 1rem 0.5rem; }
+      .doctor-popup { padding: 1.2rem 0.5rem; }
+    }
+    footer {
+      background: #1976d2;
+      color: #fff;
+      text-align: center;
+      padding: 1.2rem 0 0.7rem 0;
+      font-size: 1rem;
+      margin-top: auto;
+      box-shadow: 0 -2px 12px #1976d230;
+    }
+    footer a {
+      color: #fff;
+      margin: 0 0.7rem;
+      text-decoration: underline;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    footer a:hover, footer a:focus { color: var(--accent); }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <h1>Your Prescription History</h1>
+  <p>Track and access all your prescriptions in one place.</p>
+</header>
+<div class="container">
+  <div class="main-content">
+    <div class="search-filter-bar">
+      <input type="search" id="searchInput" placeholder="Search by doctor, date, or medicine..." aria-label="Search prescriptions">
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="expired">Expired</option>
+      </select>
+      <select id="sortSelect">
+        <option value="newest">Newest → Oldest</option>
+        <option value="oldest">Oldest → Newest</option>
+      </select>
+    </div>
+    <div class="prescription-list" id="prescriptionList">
+      <!-- Prescription cards inserted by JS -->
+    </div>
+  </div>
+  <aside class="sidebar">
+    <h3>Analytics</h3>
+    <div class="analytics-chart" id="analyticsChart">
+      <div class="bar" style="height: 80px; background: var(--primary);" title="Prescriptions this month"></div>
+      <div class="bar" style="height: 50px; background: var(--secondary);" title="Prescriptions last month"></div>
+      <div class="bar" style="height: 30px; background: #b0bec5;" title="Older"></div>
+    </div>
+    <div class="bar-label">This Month</div>
+    <div class="bar-label">Last Month</div>
+    <div class="bar-label">Older</div>
+    <h3 style="margin-top:1.2rem;">Top Medicines</h3>
+    <ul class="top-meds">
+      <li>Paracetamol</li>
+      <li>Metformin</li>
+      <li>Atorvastatin</li>
+    </ul>
+    <div class="reminder-card" id="reminderCard">
+      Don’t forget your 8PM dose of Paracetamol.
+    </div>
+  </aside>
+</div>
+<!-- Doctor Profile Popup -->
+<div class="doctor-popup-bg" id="doctorPopupBg">
+  <div class="doctor-popup" id="doctorPopup">
+    <button class="close-btn" id="closeDoctorPopup">&times;</button>
+    <h3 id="popupDoctorName">Dr. Priya Sharma</h3>
+    <div class="specialization" id="popupDoctorSpec">General Physician</div>
+    <div id="popupDoctorDetails">Experience: 10+ years<br>Contact: 9876543210<br>Location: Hyderabad</div>
+  </div>
+</div>
+<footer>
+  <a href="dashboard.html">Back to Dashboard</a> |
+  <a href="home_main.html">Home</a> |
+  <a href="mailto:devivaraprasda1350m@gmail.com">Contact</a>
+  <div style="margin-top:0.5rem; font-size:0.95rem;">&copy; 2025 AIDNET. All rights reserved.</div>
+</footer>
+<script>
+// Dummy prescription data
+const prescriptions = [
+  {
+    doctor: { name: "Dr. Priya Sharma", spec: "General Physician", details: "Experience: 10+ years<br>Contact: 9876543210<br>Location: Hyderabad" },
+    date: "2025-09-18",
+    medicines: ["Paracetamol 500mg", "Dolo 650mg"],
+    status: "active",
+    notes: "Take after food. Drink plenty of water.",
+    file: "prescription1.pdf"
+  },
+  {
+    doctor: { name: "Dr. Y. Devi Vara Prasad", spec: "Cardiologist", details: "Experience: 15+ years<br>Contact: 9123456789<br>Location: Vizag" },
+    date: "2025-08-30",
+    medicines: ["Atorvastatin 10mg", "Aspirin 75mg"],
+    status: "completed",
+    notes: "Continue for 3 months. Review after 1 month.",
+    file: "prescription2.pdf"
+  },
+  {
+    doctor: { name: "Dr. Sidhu", spec: "Diabetologist", details: "Experience: 8+ years<br>Contact: 9988776655<br>Location: Guntur" },
+    date: "2025-07-12",
+    medicines: ["Metformin 500mg", "Glycomet 250mg"],
+    status: "expired",
+    notes: "Monitor blood sugar regularly.",
+    file: "prescription3.pdf"
+  }
+];
+
+function renderPrescriptions() {
+  const list = document.getElementById('prescriptionList');
+  list.innerHTML = '';
+  prescriptions.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'prescription-card';
+    card.tabIndex = 0;
+    card.innerHTML = `
+      <div class="prescription-header">
+        <span class="doctor-name" data-idx="${idx}">${p.doctor.name}</span>
+        <span class="specialization">${p.doctor.spec}</span>
+        <span class="prescription-date">${p.date}</span>
+        <span class="status-badge status-${p.status}">${p.status.charAt(0).toUpperCase() + p.status.slice(1)}</span>
+        <button class="expand-btn" aria-label="Expand details">&#9660;</button>
+      </div>
+      <div class="prescription-summary">${p.medicines.join(', ')}</div>
+      <div class="prescription-details">
+        <b>Medicines:</b> <ul>${p.medicines.map(m => `<li>${m}</li>`).join('')}</ul>
+        <b>Notes:</b> ${p.notes}<br>
+        <button class="download-btn" onclick="window.open('${p.file}','_blank')">Download/View</button>
+      </div>
+    `;
+    // Expand/collapse
+    card.querySelector('.expand-btn').onclick = function(e) {
+      e.stopPropagation();
+      card.classList.toggle('expanded');
+    };
+    // Doctor profile popup
+    card.querySelector('.doctor-name').onclick = function(e) {
+      e.stopPropagation();
+      showDoctorPopup(p.doctor);
+    };
+    list.appendChild(card);
+  });
+}
+renderPrescriptions();
+
+// Doctor popup logic
+function showDoctorPopup(doc) {
+  document.getElementById('popupDoctorName').textContent = doc.name;
+  document.getElementById('popupDoctorSpec').textContent = doc.spec;
+  document.getElementById('popupDoctorDetails').innerHTML = doc.details;
+  document.getElementById('doctorPopupBg').classList.add('active');
+}
+document.getElementById('closeDoctorPopup').onclick = function() {
+  document.getElementById('doctorPopupBg').classList.remove('active');
+};
+document.getElementById('doctorPopupBg').onclick = function(e) {
+  if (e.target === this) this.classList.remove('active');
+};
+// Search, filter, sort
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+const sortSelect = document.getElementById('sortSelect');
+function filterAndRender() {
+  let filtered = prescriptions.slice();
+  const q = searchInput.value.toLowerCase();
+  if (q) {
+    filtered = filtered.filter(p =>
+      p.doctor.name.toLowerCase().includes(q) ||
+      p.date.includes(q) ||
+      p.medicines.some(m => m.toLowerCase().includes(q))
+    );
+  }
+  if (statusFilter.value) {
+    filtered = filtered.filter(p => p.status === statusFilter.value);
+  }
+  if (sortSelect.value === 'newest') {
+    filtered.sort((a, b) => b.date.localeCompare(a.date));
+  } else {
+    filtered.sort((a, b) => a.date.localeCompare(b.date));
+  }
+  const list = document.getElementById('prescriptionList');
+  list.innerHTML = '';
+  filtered.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'prescription-card';
+    card.tabIndex = 0;
+    card.innerHTML = `
+      <div class="prescription-header">
+        <span class="doctor-name" data-idx="${idx}">${p.doctor.name}</span>
+        <span class="specialization">${p.doctor.spec}</span>
+        <span class="prescription-date">${p.date}</span>
+        <span class="status-badge status-${p.status}">${p.status.charAt(0).toUpperCase() + p.status.slice(1)}</span>
+        <button class="expand-btn" aria-label="Expand details">&#9660;</button>
+      </div>
+      <div class="prescription-summary">${p.medicines.join(', ')}</div>
+      <div class="prescription-details">
+        <b>Medicines:</b> <ul>${p.medicines.map(m => `<li>${m}</li>`).join('')}</ul>
+        <b>Notes:</b> ${p.notes}<br>
+        <button class="download-btn" onclick="window.open('${p.file}','_blank')">Download/View</button>
+      </div>
+    `;
+    card.querySelector('.expand-btn').onclick = function(e) {
+      e.stopPropagation();
+      card.classList.toggle('expanded');
+    };
+    card.querySelector('.doctor-name').onclick = function(e) {
+      e.stopPropagation();
+      showDoctorPopup(p.doctor);
+    };
+    list.appendChild(card);
+  });
+}
+searchInput.oninput = filterAndRender;
+statusFilter.onchange = filterAndRender;
+sortSelect.onchange = filterAndRender;
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'none';
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.prescription-card, .sidebar').forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(40px)';
+  observer.observe(el);
+});
+</script>
+</html>

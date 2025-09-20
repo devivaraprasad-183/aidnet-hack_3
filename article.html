@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>AIDNET Health Blog & Articles</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+	<style>
+			body {
+				margin: 0;
+				font-family: 'Poppins', sans-serif;
+			background: linear-gradient(135deg, #f8fbfd 60%, #e0f7fa 100%);
+			color: #1a2a33;
+			min-height: 100vh;
+			position: relative;
+			}
+			header {
+			background: linear-gradient(120deg, #00796b 60%, #43a047 100%);
+			box-shadow: 0 8px 32px rgba(67,160,71,0.13);
+				color: white;
+				padding: 2.5rem 1.5rem 2rem 1.5rem;
+				text-align: center;
+				position: relative;
+				overflow: hidden;
+			}
+			header h1 {
+				font-size: 2.7rem;
+				font-weight: 700;
+				margin: 0 0 0.7rem 0;
+				letter-spacing: 1px;
+			}
+			header p {
+				font-size: 1.25rem;
+				font-weight: 500;
+				margin: 0 0 1.2rem 0;
+			}
+			.banner-icons {
+				position: absolute;
+				right: 2vw;
+				top: 1.2rem;
+				opacity: 0.13;
+				font-size: 5rem;
+				pointer-events: none;
+			}
+			.quote-banner {
+				background: #e3f2fd;
+				color: #00796b;
+				font-size: 1.2rem;
+				font-weight: 600;
+				text-align: center;
+				padding: 0.7rem 1rem;
+				border-radius: 12px;
+				margin: 1.5rem auto 1.2rem auto;
+				max-width: 600px;
+				animation: fadeInDown 1.2s;
+			}
+			@keyframes fadeInDown {
+				from { opacity: 0; transform: translateY(-30px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+			.container {
+				display: flex;
+				gap: 2.5rem;
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 2rem 1.5rem 3rem 1.5rem;
+				flex-wrap: wrap;
+			}
+			.main-content {
+				flex: 3 1 600px;
+				min-width: 0;
+			}
+			.sidebar {
+				flex: 1 1 260px;
+				min-width: 260px;
+				max-width: 340px;
+				background: #fff;
+				border-radius: 16px;
+				box-shadow: 0 8px 24px rgba(67,160,71,0.10);
+				padding: 1.5rem 1.2rem;
+				margin-top: 0.5rem;
+			height: fit-content;
+			position: sticky;
+			top: 2.5rem;
+			z-index: 10;
+			border: 1.5px solid #e0f2f1;
+			}
+			.search-sort {
+				display: flex;
+				gap: 1rem;
+				flex-wrap: wrap;
+				margin-bottom: 1.5rem;
+				align-items: center;
+			}
+			.search-sort input[type="text"] {
+				flex: 2 1 200px;
+				padding: 0.7rem 1rem;
+				border-radius: 8px;
+				border: 1.5px solid #b2dfdb;
+				font-size: 1rem;
+				outline: none;
+			}
+			.search-sort select {
+				flex: 1 1 120px;
+				padding: 0.7rem 0.8rem;
+				border-radius: 8px;
+				border: 1.5px solid #b2dfdb;
+				font-size: 1rem;
+				outline: none;
+				background: #f8fbfd;
+			}
+			.categories {
+				display: flex;
+				gap: 0.7rem;
+				flex-wrap: wrap;
+				margin-bottom: 1.5rem;
+			}
+			.category-btn {
+				background: #e0f2f1;
+				color: #00796b;
+				border: none;
+				border-radius: 20px;
+				padding: 0.5rem 1.2rem;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background 0.2s, color 0.2s;
+				font-size: 1rem;
+			}
+			.category-btn.active, .category-btn:hover {
+				background: #00796b;
+				color: #fff;
+			}
+			.blog-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+				gap: 2rem;
+				margin-bottom: 2.5rem;
+			}
+			.blog-card {
+			background: linear-gradient(120deg, #fff 80%, #e0f2f1 100%);
+			border-radius: 18px;
+			box-shadow: 0 8px 32px rgba(67,160,71,0.13);
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+			animation: fadeInUp 1s;
+			border: 1.5px solid #e0f2f1;
+			filter: drop-shadow(0 2px 8px #b2dfdb33);
+			}
+			.blog-card:hover {
+			transform: translateY(-10px) scale(1.04);
+			box-shadow: 0 20px 40px rgba(67,160,71,0.22);
+			filter: brightness(1.04) drop-shadow(0 4px 16px #b2dfdb55);
+			z-index: 2;
+			}
+			@keyframes fadeInUp {
+				from { opacity: 0; transform: translateY(30px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+			.blog-thumb {
+				width: 100%;
+				height: 180px;
+				object-fit: cover;
+				background: #e0f2f1;
+			}
+			.blog-content {
+				padding: 1.2rem 1.2rem 1rem 1.2rem;
+				flex: 1 1 auto;
+				display: flex;
+				flex-direction: column;
+			}
+			.blog-title {
+				font-size: 1.18rem;
+				font-weight: 700;
+				margin: 0 0 0.5rem 0;
+				color: #00796b;
+				min-height: 48px;
+			}
+			.blog-meta {
+				font-size: 0.97rem;
+				color: #388e3c;
+				margin-bottom: 0.5rem;
+				font-weight: 500;
+			}
+			.blog-summary {
+				font-size: 1rem;
+				color: #1a2a33;
+				margin-bottom: 1.1rem;
+				flex: 1 1 auto;
+			}
+			.read-more-btn {
+				background: linear-gradient(90deg, #43a047 60%, #1976d2 100%);
+				color: #fff;
+				border: none;
+				border-radius: 30px;
+				padding: 0.6rem 1.5rem;
+				font-weight: 600;
+				font-size: 1rem;
+				align-self: flex-start;
+				cursor: pointer;
+				transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+				box-shadow: 0 4px 12px rgba(67,160,71,0.13);
+				letter-spacing: 0.5px;
+				position: relative;
+				overflow: hidden;
+			}
+			.read-more-btn::after {
+				content: '';
+				position: absolute;
+				left: 0; top: 0; width: 100%; height: 100%;
+				background: linear-gradient(90deg, #fff6 0%, #fff0 100%);
+				opacity: 0;
+				transition: opacity 0.3s;
+			}
+			.read-more-btn:hover::after {
+				opacity: 0.18;
+			}
+			.read-more-btn:hover {
+				background: linear-gradient(90deg, #1976d2 60%, #43a047 100%);
+				transform: scale(1.09);
+				box-shadow: 0 8px 24px #1976d255;
+			}
+			.doctor-contrib {
+				margin: 2.5rem 0 1.5rem 0;
+			}
+			.doctor-list {
+				display: flex;
+				gap: 1.2rem;
+				flex-wrap: wrap;
+				justify-content: flex-start;
+			}
+			.doctor-card {
+				background: #e0f2f1;
+				border-radius: 14px;
+				padding: 1.1rem 1.2rem;
+				min-width: 220px;
+				max-width: 260px;
+				box-shadow: 0 4px 12px rgba(0,121,107,0.10);
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				text-align: center;
+				margin-bottom: 1rem;
+			}
+			.doctor-avatar {
+				width: 60px;
+				height: 60px;
+				border-radius: 50%;
+				object-fit: cover;
+				margin-bottom: 0.7rem;
+				border: 3px solid #43a047;
+			}
+			.doctor-name {
+				font-weight: 700;
+				color: #00796b;
+				font-size: 1.1rem;
+				margin-bottom: 0.2rem;
+			}
+			.doctor-spec {
+				font-size: 0.97rem;
+				color: #388e3c;
+				margin-bottom: 0.3rem;
+			}
+			.doctor-bio {
+				font-size: 0.97rem;
+				color: #1a2a33;
+			}
+			.newsletter {
+				background: #e3f2fd;
+				border-radius: 14px;
+				padding: 1.2rem 1.2rem 1rem 1.2rem;
+				margin: 2.5rem 0 1.5rem 0;
+				text-align: center;
+				box-shadow: 0 4px 12px rgba(33,150,243,0.10);
+			}
+			.newsletter input[type="email"] {
+				padding: 0.7rem 1rem;
+				border-radius: 8px;
+				border: 1.5px solid #90caf9;
+				font-size: 1rem;
+				margin-right: 0.7rem;
+				outline: none;
+				width: 60%;
+				max-width: 220px;
+			}
+			.newsletter button {
+				background: #1976d2;
+				color: #fff;
+				border: none;
+				border-radius: 30px;
+				padding: 0.6rem 1.3rem;
+				font-weight: 600;
+				font-size: 1rem;
+				cursor: pointer;
+				transition: background 0.2s;
+			}
+			.newsletter button:hover {
+				background: #004ba0;
+			}
+			.popular-articles {
+				margin-bottom: 2.2rem;
+			}
+			.popular-title {
+				font-size: 1.1rem;
+				font-weight: 700;
+				color: #1976d2;
+				margin-bottom: 0.7rem;
+			}
+			.popular-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.popular-item {
+				display: flex;
+				align-items: center;
+				gap: 0.7rem;
+				margin-bottom: 0.8rem;
+				cursor: pointer;
+				border-radius: 8px;
+				transition: background 0.18s;
+				padding: 0.3rem 0.2rem;
+			}
+			.popular-item:hover {
+				background: #e3f2fd;
+			}
+			.popular-thumb {
+				width: 38px;
+				height: 38px;
+				border-radius: 8px;
+				object-fit: cover;
+				background: #e0f2f1;
+			}
+			.popular-title-sm {
+				font-size: 0.98rem;
+				color: #00796b;
+				font-weight: 600;
+				flex: 1 1 auto;
+			}
+			.ai-suggested {
+				background: #fffde7;
+				border-radius: 14px;
+				padding: 1.1rem 1.2rem 1rem 1.2rem;
+				margin-bottom: 2rem;
+				box-shadow: 0 4px 12px rgba(255,193,7,0.10);
+			}
+			.ai-suggested-title {
+				color: #f9a825;
+				font-weight: 700;
+				margin-bottom: 0.7rem;
+			}
+			.related-articles {
+				margin-top: 2.5rem;
+				background: #e0f2f1;
+				border-radius: 14px;
+				padding: 1.2rem 1.2rem 1rem 1.2rem;
+				box-shadow: 0 4px 12px rgba(0,121,107,0.10);
+			}
+			.related-title {
+				color: #00796b;
+				font-weight: 700;
+				margin-bottom: 0.7rem;
+			}
+			.related-list {
+				display: flex;
+				gap: 1.2rem;
+				flex-wrap: wrap;
+			}
+			.related-card {
+				background: #fff;
+				border-radius: 10px;
+				box-shadow: 0 2px 8px rgba(67,160,71,0.08);
+				padding: 0.7rem 1rem;
+				min-width: 160px;
+				max-width: 200px;
+				flex: 1 1 160px;
+				font-size: 0.97rem;
+				color: #00796b;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background 0.18s;
+			}
+			.related-card:hover {
+				background: #e3f2fd;
+			}
+			.full-article-modal {
+				position: fixed;
+				top: 0; left: 0; right: 0; bottom: 0;
+				background: rgba(0,0,0,0.18);
+				z-index: 2000;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				animation: fadeInModal 0.3s;
+			}
+			@keyframes fadeInModal {
+				from { opacity: 0; }
+				to { opacity: 1; }
+			}
+			.full-article-content {
+				background: #fff;
+				border-radius: 18px;
+				max-width: 600px;
+				width: 96vw;
+				max-height: 90vh;
+				overflow-y: auto;
+				box-shadow: 0 16px 48px rgba(33,150,243,0.18);
+				padding: 2rem 2rem 1.5rem 2rem;
+				position: relative;
+				animation: fadeInUp 0.7s;
+			}
+			.full-article-content img {
+				width: 100%;
+				border-radius: 12px;
+				margin-bottom: 1.2rem;
+				max-height: 260px;
+				object-fit: cover;
+			}
+			.full-article-title {
+				font-size: 1.5rem;
+				font-weight: 700;
+				color: #00796b;
+				margin-bottom: 0.5rem;
+			}
+			.full-article-meta {
+				font-size: 1rem;
+				color: #388e3c;
+				margin-bottom: 1.1rem;
+				font-weight: 500;
+			}
+			.full-article-text {
+				font-size: 1.08rem;
+				color: #1a2a33;
+				margin-bottom: 1.5rem;
+				line-height: 1.7;
+			}
+			.share-options {
+				display: flex;
+				gap: 1.2rem;
+				margin-bottom: 1.2rem;
+			}
+			.share-btn {
+				background: #e0f2f1;
+				color: #00796b;
+				border: none;
+				border-radius: 50%;
+				width: 38px;
+				height: 38px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 1.3rem;
+				cursor: pointer;
+				transition: background 0.18s;
+			}
+			.share-btn:hover {
+				background: #43a047;
+				color: #fff;
+			}
+			.close-modal {
+				position: absolute;
+				top: 1.1rem;
+				right: 1.1rem;
+				background: #e0f2f1;
+				color: #00796b;
+				border: none;
+				border-radius: 50%;
+				width: 36px;
+				height: 36px;
+				font-size: 1.3rem;
+				cursor: pointer;
+				transition: background 0.18s;
+				z-index: 10;
+			}
+			.close-modal:hover {
+				background: #ff5252;
+				color: #fff;
+			}
+			.comment-section {
+				margin-top: 2.2rem;
+				background: #f8fbfd;
+				border-radius: 12px;
+				padding: 1.2rem 1.2rem 1rem 1.2rem;
+				box-shadow: 0 2px 8px rgba(67,160,71,0.08);
+			}
+			.comment-title {
+				color: #1976d2;
+				font-weight: 700;
+				margin-bottom: 0.7rem;
+			}
+			.comment-box {
+				width: 100%;
+				border-radius: 8px;
+				border: 1.5px solid #b2dfdb;
+				padding: 0.7rem 1rem;
+				font-size: 1rem;
+				margin-bottom: 0.7rem;
+				outline: none;
+				resize: none;
+			}
+			.comment-btn {
+				background: #43a047;
+				color: #fff;
+				border: none;
+				border-radius: 30px;
+				padding: 0.5rem 1.2rem;
+				font-weight: 600;
+				font-size: 1rem;
+				cursor: pointer;
+				transition: background 0.2s;
+			}
+			.comment-btn:hover {
+				background: #00796b;
+			}
+			.comment-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.comment-item {
+				background: #fff;
+				border-radius: 8px;
+				padding: 0.7rem 1rem;
+				margin-bottom: 0.7rem;
+				font-size: 0.98rem;
+				color: #1a2a33;
+				box-shadow: 0 2px 8px rgba(67,160,71,0.08);
+			}
+			@media (max-width: 900px) {
+				.container {
+					flex-direction: column;
+					gap: 1.5rem;
+				}
+				.sidebar {
+					max-width: 100vw;
+					min-width: 0;
+					margin-top: 2.5rem;
+				}
+			}
+			@media (max-width: 600px) {
+				header h1 {
+					font-size: 2rem;
+				}
+				.container {
+					padding: 1rem 0.2rem 2rem 0.2rem;
+				}
+				.blog-thumb {
+					height: 120px;
+				}
+				.main-content {
+					min-width: 0;
+				}
+			}
+	</style>
+</head>
+<body>
+	<div class="floating-icons">
+		<span class="floating-icon icon1">🩺</span>
+		<span class="floating-icon icon2">💊</span>
+		<span class="floating-icon icon3">🧑‍⚕️</span>
+		<span class="floating-icon icon4">💉</span>
+		<span class="floating-icon icon5">🩹</span>
+	</div>
+	<style>
+		.floating-icons {
+			position: fixed;
+			left: 0; top: 0; width: 100vw; height: 100vh;
+			pointer-events: none;
+			z-index: 0;
+		}
+		.floating-icon {
+			position: absolute;
+			opacity: 0.13;
+			font-size: 2.5rem;
+			animation: floatIcon 8s infinite linear;
+		}
+		.floating-icon.icon1 { left: 10vw; top: 12vh; animation-delay: 0s; }
+		.floating-icon.icon2 { left: 80vw; top: 18vh; animation-delay: 2s; }
+		.floating-icon.icon3 { left: 20vw; top: 70vh; animation-delay: 4s; }
+		.floating-icon.icon4 { left: 70vw; top: 80vh; animation-delay: 1s; }
+		.floating-icon.icon5 { left: 50vw; top: 40vh; animation-delay: 3s; }
+		@keyframes floatIcon {
+			0% { transform: translateY(0) scale(1); }
+			50% { transform: translateY(-30px) scale(1.1); }
+			100% { transform: translateY(0) scale(1); }
+		}
+	</style>
+	<header>
+		<h1>Health Blog & Articles</h1>
+		<p>Read trusted health tips, doctor insights, and wellness guides.</p>
+		<div class="banner-icons">🩺💊🧑‍⚕️💉</div>
+	</header>
+	<div class="quote-banner">“Prevention is better than cure – Stay informed, stay healthy.”</div>
+	<div class="container">
+		<div class="main-content">
+			<div class="search-sort">
+				<input type="text" id="searchInput" placeholder="Search articles by title, keyword, or doctor…" />
+				<select id="sortSelect">
+					<option value="newest">Newest</option>
+					<option value="popular">Most Popular</option>
+					<option value="doctor">Doctor Recommended</option>
+				</select>
+			</div>
+			<div class="categories" id="categories">
+				<button class="category-btn active" data-category="all">All</button>
+				<button class="category-btn" data-category="lifestyle">Lifestyle & Wellness</button>
+				<button class="category-btn" data-category="diseases">Common Diseases</button>
+				<button class="category-btn" data-category="childcare">Child Care</button>
+				<button class="category-btn" data-category="nutrition">Nutrition & Diet</button>
+				<button class="category-btn" data-category="mental">Mental Health</button>
+				<button class="category-btn" data-category="rural">Rural Healthcare Solutions</button>
+			</div>
+			<div class="blog-grid" id="blogGrid"></div>
+			<div class="ai-suggested" id="aiSuggested" style="display:none;">
+				<div class="ai-suggested-title">AI Suggested Reads</div>
+				<div class="blog-grid" id="aiGrid"></div>
+			</div>
+			<div class="doctor-contrib">
+				<h2 style="color:#1976d2;font-size:1.3rem;margin-bottom:1rem;">Featured Doctor Contributors</h2>
+				<div class="doctor-list" id="doctorList"></div>
+			</div>
+			<div class="newsletter">
+				<h3 style="color:#1976d2;margin-bottom:0.7rem;">Get health tips weekly in your inbox</h3>
+				<form id="newsletterForm">
+					<input type="email" id="newsletterEmail" placeholder="Your email address" required />
+					<button type="submit">Subscribe</button>
+				</form>
+				<div id="newsletterMsg" style="color:#388e3c;font-size:0.98rem;margin-top:0.5rem;"></div>
+			</div>
+		</div>
+		<aside class="sidebar">
+			<div class="popular-articles">
+				<div class="popular-title">Popular Articles</div>
+				<ul class="popular-list" id="popularList"></ul>
+			</div>
+		</aside>
+	</div>
+	<div id="fullArticleModal" style="display:none;"></div>
+	<script>
+			// ...existing code...
+			// Dummy Data
+			const articles = [
+				{
+					id: 1,
+					title: "5 Home Remedies for Fever",
+					author: "Dr. Priya Sharma",
+					authorId: 1,
+					date: "2025-09-10",
+					category: "diseases",
+					summary: "Simple remedies to manage fever at home and when to see a doctor.",
+					image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd23?auto=format&fit=crop&w=600&q=80",
+					content: `Fever is a common symptom of many illnesses. Here are 5 home remedies: <br><br>1. Stay hydrated. <br>2. Rest as much as possible. <br>3. Use a cool compress. <br>4. Take light, nutritious food. <br>5. Monitor temperature regularly. <br><br>If fever persists for more than 3 days, consult a doctor.`,
+					popular: true,
+					doctorRecommended: true,
+					views: 1200,
+					related: [2,3]
+				},
+				{
+					id: 2,
+					title: "Nutrition Tips for Rural Families",
+					author: "Dr. Ramesh Kumar",
+					authorId: 2,
+					date: "2025-09-15",
+					category: "nutrition",
+					summary: "Affordable and healthy diet tips for rural households.",
+					image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+					content: `Nutrition is vital for good health. <br><br>1. Include seasonal fruits and vegetables. <br>2. Use local grains and pulses. <br>3. Avoid excess salt and sugar. <br>4. Drink clean water. <br>5. Encourage children to eat a variety of foods.`,
+					popular: true,
+					doctorRecommended: false,
+					views: 950,
+					related: [1,4]
+				},
+				{
+					id: 3,
+					title: "Mental Health: Coping with Stress",
+					author: "Dr. Anjali Mehta",
+					authorId: 3,
+					date: "2025-09-12",
+					category: "mental",
+					summary: "Recognize stress and learn simple coping strategies.",
+					image: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80",
+					content: `Stress is a part of life. <br><br>1. Talk to someone you trust. <br>2. Practice deep breathing. <br>3. Take breaks and rest. <br>4. Stay active. <br>5. Seek professional help if needed.`,
+					popular: false,
+					doctorRecommended: true,
+					views: 700,
+					related: [1,2]
+				},
+				{
+					id: 4,
+					title: "Child Care: Preventing Common Illnesses",
+					author: "Dr. Priya Sharma",
+					authorId: 1,
+					date: "2025-09-08",
+					category: "childcare",
+					summary: "Tips to keep children healthy and prevent frequent illnesses.",
+					image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80",
+					content: `Children are prone to infections. <br><br>1. Ensure handwashing. <br>2. Keep vaccinations up to date. <br>3. Provide balanced meals. <br>4. Encourage outdoor play. <br>5. Watch for warning signs and consult a doctor if needed.`,
+					popular: true,
+					doctorRecommended: false,
+					views: 1100,
+					related: [2,3]
+				},
+				{
+					id: 5,
+					title: "Rural Healthcare: Accessing Medical Help",
+					author: "Dr. Ramesh Kumar",
+					authorId: 2,
+					date: "2025-09-05",
+					category: "rural",
+					summary: "How to find and use healthcare services in rural areas.",
+					image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80",
+					content: `Access to healthcare is a challenge in rural areas. <br><br>1. Know your nearest health center. <br>2. Use telemedicine if available. <br>3. Join local health groups. <br>4. Keep emergency numbers handy. <br>5. Educate your family about basic first aid.`,
+					popular: false,
+					doctorRecommended: true,
+					views: 600,
+					related: [2,4]
+				}
+			];
+			const doctors = [
+				{
+					id: 1,
+					name: "Dr. Priya Sharma",
+					avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+					specialization: "Pediatrics & Family Medicine",
+					bio: "Passionate about child health and preventive care. 10+ years serving rural communities."
+				},
+				{
+					id: 2,
+					name: "Dr. Ramesh Kumar",
+					avatar: "https://randomuser.me/api/portraits/men/32.jpg",
+					specialization: "Nutrition & Rural Health",
+					bio: "Dedicated to improving nutrition and healthcare access in villages."
+				},
+				{
+					id: 3,
+					name: "Dr. Anjali Mehta",
+					avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+					specialization: "Mental Health & Wellness",
+					bio: "Advocate for mental wellness and stress management for all ages."
+				}
+			];
+
+			// --- UI Rendering & Logic ---
+			const blogGrid = document.getElementById('blogGrid');
+			const popularList = document.getElementById('popularList');
+			const doctorList = document.getElementById('doctorList');
+			const searchInput = document.getElementById('searchInput');
+			const sortSelect = document.getElementById('sortSelect');
+			const categories = document.getElementById('categories');
+			const aiSuggested = document.getElementById('aiSuggested');
+			const aiGrid = document.getElementById('aiGrid');
+			const fullArticleModal = document.getElementById('fullArticleModal');
+
+			// --- State ---
+			let currentCategory = 'all';
+			let currentSort = 'newest';
+			let currentSearch = '';
+
+			// --- Render Blog Cards ---
+			function renderBlogs() {
+				let filtered = articles.filter(a =>
+					(currentCategory === 'all' || a.category === currentCategory) &&
+					(a.title.toLowerCase().includes(currentSearch) ||
+					 a.author.toLowerCase().includes(currentSearch) ||
+					 a.summary.toLowerCase().includes(currentSearch))
+				);
+				if (currentSort === 'popular') filtered.sort((a,b)=>b.views-a.views);
+				else if (currentSort === 'doctor') filtered = filtered.filter(a=>a.doctorRecommended).concat(filtered.filter(a=>!a.doctorRecommended));
+				else filtered.sort((a,b)=>new Date(b.date)-new Date(a.date));
+				blogGrid.innerHTML = filtered.map(a => `
+					<div class="blog-card" data-id="${a.id}">
+						<img class="blog-thumb" src="${a.image}" alt="${a.title}">
+						<div class="blog-content">
+							<div class="blog-title">${a.title}</div>
+							<div class="blog-meta">By ${a.author} • ${new Date(a.date).toLocaleDateString()}</div>
+							<div class="blog-summary">${a.summary}</div>
+							<button class="read-more-btn" data-id="${a.id}">Read More</button>
+						</div>
+					</div>
+				`).join('');
+			}
+
+			// --- Render Popular Sidebar ---
+			function renderPopular() {
+				let pop = articles.filter(a=>a.popular).sort((a,b)=>b.views-a.views).slice(0,5);
+				popularList.innerHTML = pop.map(a=>`
+					<li class="popular-item" data-id="${a.id}">
+						<img class="popular-thumb" src="${a.image}" alt="${a.title}">
+						<span class="popular-title-sm">${a.title}</span>
+					</li>
+				`).join('');
+			}
+
+			// --- Render Doctor Contributors ---
+			function renderDoctors() {
+				doctorList.innerHTML = doctors.map(d=>`
+					<div class="doctor-card">
+						<img class="doctor-avatar" src="${d.avatar}" alt="${d.name}">
+						<div class="doctor-name">${d.name}</div>
+						<div class="doctor-spec">${d.specialization}</div>
+						<div class="doctor-bio">${d.bio}</div>
+					</div>
+				`).join('');
+			}
+
+			// --- Render AI Suggested Reads (dummy logic) ---
+			function renderAISuggested() {
+				// Show 2 random articles not in current filter
+				let pool = articles.filter(a=>a.category!==currentCategory && currentCategory!=='all');
+				if (pool.length<2) { aiSuggested.style.display='none'; return; }
+				aiGrid.innerHTML = pool.slice(0,2).map(a=>`
+					<div class="blog-card" data-id="${a.id}">
+						<img class="blog-thumb" src="${a.image}" alt="${a.title}">
+						<div class="blog-content">
+							<div class="blog-title">${a.title}</div>
+							<div class="blog-meta">By ${a.author} • ${new Date(a.date).toLocaleDateString()}</div>
+							<div class="blog-summary">${a.summary}</div>
+							<button class="read-more-btn" data-id="${a.id}">Read More</button>
+						</div>
+					</div>
+				`).join('');
+				aiSuggested.style.display='block';
+			}
+
+			// --- Modal for Full Article ---
+			function showArticle(id) {
+				const a = articles.find(x=>x.id==id);
+				if (!a) return;
+				let related = a.related.map(rid=>articles.find(x=>x.id==rid)).filter(Boolean);
+				fullArticleModal.innerHTML = `
+					<div class="full-article-modal">
+						<div class="full-article-content">
+							<button class="close-modal" title="Close">&times;</button>
+							<img src="${a.image}" alt="${a.title}">
+							<div class="full-article-title">${a.title}</div>
+							<div class="full-article-meta">By ${a.author} • ${new Date(a.date).toLocaleDateString()}</div>
+							<div class="full-article-text">${a.content}</div>
+							<div class="share-options">
+								<button class="share-btn" title="Share on WhatsApp">🟢</button>
+								<button class="share-btn" title="Share on Facebook">🔵</button>
+								<button class="share-btn" title="Share on Twitter">🔷</button>
+							</div>
+							<div class="related-articles">
+								<div class="related-title">Related Articles</div>
+								<div class="related-list">
+									${related.map(r=>`<div class="related-card" data-id="${r.id}">${r.title}</div>`).join('')}
+								</div>
+							</div>
+							<div class="comment-section">
+								<div class="comment-title">Leave your feedback</div>
+								<textarea class="comment-box" id="commentBox" rows="2" placeholder="Your comment..."></textarea>
+								<button class="comment-btn" id="commentBtn">Post</button>
+								<ul class="comment-list" id="commentList"></ul>
+							</div>
+						</div>
+					</div>
+				`;
+				fullArticleModal.style.display = 'block';
+				// Load comments from localStorage
+				const commentList = document.getElementById('commentList');
+				const commentBox = document.getElementById('commentBox');
+				const commentBtn = document.getElementById('commentBtn');
+				let comments = JSON.parse(localStorage.getItem('comments-'+id)||'[]');
+				function renderComments() {
+					commentList.innerHTML = comments.map(c=>`<li class="comment-item">${c}</li>`).join('');
+				}
+				renderComments();
+				commentBtn.onclick = () => {
+					let val = commentBox.value.trim();
+					if (!val) return;
+					comments.push(val);
+					localStorage.setItem('comments-'+id, JSON.stringify(comments));
+					commentBox.value = '';
+					renderComments();
+				};
+				// Modal close
+				fullArticleModal.querySelector('.close-modal').onclick = ()=>{
+					fullArticleModal.style.display = 'none';
+				};
+				// Related click
+				fullArticleModal.querySelectorAll('.related-card').forEach(el=>{
+					el.onclick = ()=>showArticle(el.getAttribute('data-id'));
+				});
+			}
+
+			// --- Event Listeners ---
+			blogGrid.onclick = e => {
+				let btn = e.target.closest('.read-more-btn');
+				if (btn) showArticle(btn.getAttribute('data-id'));
+			};
+			aiGrid.onclick = e => {
+				let btn = e.target.closest('.read-more-btn');
+				if (btn) showArticle(btn.getAttribute('data-id'));
+			};
+			popularList.onclick = e => {
+				let item = e.target.closest('.popular-item');
+				if (item) showArticle(item.getAttribute('data-id'));
+			};
+			// Search
+			searchInput.oninput = e => {
+				currentSearch = searchInput.value.trim().toLowerCase();
+				renderBlogs();
+				renderAISuggested();
+			};
+			// Sort
+			sortSelect.onchange = e => {
+				currentSort = sortSelect.value;
+				renderBlogs();
+			};
+			// Categories
+			categories.onclick = e => {
+				let btn = e.target.closest('.category-btn');
+				if (!btn) return;
+				categories.querySelectorAll('.category-btn').forEach(b=>b.classList.remove('active'));
+				btn.classList.add('active');
+				currentCategory = btn.getAttribute('data-category');
+				renderBlogs();
+				renderAISuggested();
+			};
+
+			// Newsletter
+			document.getElementById('newsletterForm').onsubmit = e => {
+				e.preventDefault();
+				let email = document.getElementById('newsletterEmail').value.trim();
+				if (!email.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)) {
+					document.getElementById('newsletterMsg').textContent = 'Please enter a valid email.';
+					return;
+				}
+				document.getElementById('newsletterMsg').textContent = 'Thank you for subscribing!';
+				document.getElementById('newsletterEmail').value = '';
+			};
+
+			// Initial Render
+			renderBlogs();
+			renderPopular();
+			renderDoctors();
+			renderAISuggested();
+		</script>
+	</script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIDNET Emergency Help</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus, button:focus {
+    outline: 3px solid #00796b;
+    outline-offset: 2px;
+  }
+  /* Navbar */
+  header {
+    background: #004d40;
+    color: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    user-select: none;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #a5d6a7;
+  }
+  /* Blinking SOS icon */
+  .sos-icon {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #ff3b3b;
+    animation: blink 1.5s infinite;
+    cursor: pointer;
+    user-select: none;
+  }
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+  /* Hero Section */
+  .hero {
+    position: relative;
+    background: #ff3b3b;
+    color: white;
+    text-align: center;
+    padding: 4rem 1.5rem 5rem;
+    overflow: hidden;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    z-index: 2;
+    position: relative;
+  }
+  .pulse-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 59, 59, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 2.5s infinite;
+    z-index: 1;
+  }
+  @keyframes pulse {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0.3;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.7;
+    }
+  }
+  .cta-button {
+    background: white;
+    color: #ff3b3b;
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 59, 59, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+    position: relative;
+  }
+  .cta-button:hover,
+  .cta-button:focus {
+    transform: scale(1.1);
+    box-shadow: 0 12px 30px rgba(255, 59, 59, 0.8);
+    outline: none;
+  }
+  /* Main content */
+  main {
+    max-width: 1100px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  /* Quick SOS Buttons */
+  .quick-sos {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .sos-btn {
+    flex: 1 1 220px;
+    background: #ff3b3b;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 1.2rem 1rem;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 59, 59, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .sos-btn:hover,
+  .sos-btn:focus {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 59, 59, 0.9);
+    outline: none;
+  }
+  .sos-btn span.icon {
+    font-size: 1.8rem;
+  }
+  /* Nearest Help Section */
+  .nearest-help {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  .help-card {
+    background: #e8f5e9;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 77, 64, 0.15);
+    padding: 1.5rem 1.8rem;
+    max-width: 320px;
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .help-card h3 {
+    color: #00796b;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+  }
+  .help-card p {
+    font-weight: 600;
+    color: #004d40;
+    margin: 0;
+  }
+  .help-card small {
+    color: #2e7d32;
+    font-weight: 500;
+  }
+  .help-card button {
+    margin-top: auto;
+    background: #43a047;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(67, 160, 71, 0.6);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .help-card button:hover,
+  .help-card button:focus {
+    background: #1b5e20;
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.8);
+    outline: none;
+  }
+  /* First Aid Guides */
+  .first-aid-section {
+    flex: 1 1 100%;
+    margin-top: 2rem;
+  }
+  .first-aid-section h2 {
+    color: #00796b;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #43a047;
+    padding-bottom: 0.3rem;
+    max-width: max-content;
+  }
+  .first-aid-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  .first-aid-card {
+    background: #e8f5e9;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 77, 64, 0.15);
+    padding: 1.5rem 1.8rem;
+    max-width: 280px;
+    flex: 1 1 240px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #004d40;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .first-aid-card:hover,
+  .first-aid-card:focus {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 77, 64, 0.3);
+    outline: none;
+  }
+  /* AI Chatbot */
+  #chatbot {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #004d40;
+    color: white;
+    border-radius: 50px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 77, 64, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    user-select: none;
+    z-index: 1500;
+    transition: background 0.3s ease;
+  }
+  #chatbot:hover,
+  #chatbot:focus {
+    background: #43a047;
+    outline: none;
+  }
+  #chatbot-popup {
+    position: fixed;
+    bottom: 80px;
+    right: 1.5rem;
+    width: 320px;
+    max-width: 90vw;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 77, 64, 0.3);
+    padding: 1rem 1.5rem;
+    display: none;
+    flex-direction: column;
+    z-index: 1600;
+  }
+  #chatbot-popup.show {
+    display: flex;
+  }
+  #chatbot-popup textarea {
+    width: 100%;
+    height: 80px;
+    border-radius: 12px;
+    border: 2px solid #00796b;
+    padding: 0.5rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: none;
+    margin-bottom: 0.8rem;
+  }
+  #chatbot-popup button {
+    background: #43a047;
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: background 0.3s ease;
+  }
+  #chatbot-popup button:hover,
+  #chatbot-popup button:focus {
+    background: #1b5e20;
+    outline: none;
+  }
+  #chatbot-response {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: #004d40;
+    min-height: 40px;
+  }
+  /* Patient Emergency Info */
+  .patient-info {
+    flex: 1 1 100%;
+    background: #e8f5e9;
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+    box-shadow: 0 8px 20px rgba(0, 77, 64, 0.15);
+    margin-top: 2rem;
+    max-width: 400px;
+  }
+  .patient-info h2 {
+    color: #00796b;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #43a047;
+    padding-bottom: 0.3rem;
+    max-width: max-content;
+  }
+  .patient-info p {
+    font-weight: 600;
+    margin: 0.4rem 0;
+    color: #004d40;
+  }
+  /* Emergency Banner */
+  .emergency-banner {
+    background: #ff3b3b;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin: 2rem 0;
+    animation: fadeInUp 1s ease forwards;
+  }
+  @keyframes fadeInUp {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  /* Support & Community */
+  .support-community {
+    flex: 1 1 100%;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .support-card {
+    background: #e8f5e9;
+    border-radius: 16px;
+    padding: 1.5rem 1.8rem;
+    max-width: 320px;
+    flex: 1 1 280px;
+    box-shadow: 0 8px 20px rgba(0, 77, 64, 0.15);
+    color: #004d40;
+    font-weight: 600;
+    text-align: center;
+  }
+  .support-card h3 {
+    color: #00796b;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  /* Responsive */
+  @media (max-width: 900px) {
+    main {
+      flex-direction: column;
+      padding: 0 1rem;
+    }
+    .quick-sos {
+      justify-content: stretch;
+    }
+    .sos-btn {
+      flex: 1 1 100%;
+      font-size: 1.4rem;
+      padding: 1.5rem 1rem;
+    }
+    .nearest-help, .first-aid-cards, .support-community {
+      flex-direction: column;
+      align-items: center;
+    }
+    .help-card, .first-aid-card, .support-card {
+      max-width: 90vw;
+      flex: none;
+    }
+    .patient-info {
+      max-width: 90vw;
+      margin: 2rem auto 0 auto;
+    }
+    #chatbot-popup {
+      width: 90vw;
+      right: 5vw;
+      bottom: 80px;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="AIDNET logo">AIDNET</div>
+  <nav aria-label="Primary Navigation">
+    <ul>
+      <li><a href="#" tabindex="0">Home</a></li>
+      <li><a href="#" tabindex="0">About</a></li>
+      <li><a href="#" tabindex="0">Contact</a></li>
+      <li><a href="#" tabindex="0" class="sos-icon" aria-label="Emergency SOS">🚨 SOS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Emergency help hero section">
+  <div class="pulse-bg" aria-hidden="true"></div>
+  <h1>Need Urgent Help? We’re Here 24/7.</h1>
+  <button class="cta-button" id="callHelpBtn" aria-label="Call for Immediate Help">Call for Immediate Help</button>
+</section>
+
+<main>
+  <section class="quick-sos" aria-label="Quick SOS buttons">
+    <button class="sos-btn" id="callAmbulanceBtn" aria-label="Call Ambulance">
+      <span class="icon" aria-hidden="true">🚑</span> Call Ambulance
+    </button>
+    <button class="sos-btn" id="nearestHospitalBtn" aria-label="Show Nearest Hospital">
+      <span class="icon" aria-hidden="true">🏥</span> Nearest Hospital
+    </button>
+    <button class="sos-btn" id="callDoctorBtn" aria-label="Call Doctor">
+      <span class="icon" aria-hidden="true">📞</span> Call Doctor
+    </button>
+    <button class="sos-btn" id="emergencyMedicineBtn" aria-label="Emergency Medicine Store">
+      <span class="icon" aria-hidden="true">⚕️</span> Emergency Medicine
+    </button>
+  </section>
+
+  <section class="nearest-help" aria-label="Nearest help section">
+    <div class="help-card" tabindex="0" aria-label="Nearest hospital card">
+      <h3>City Hospital</h3>
+  <p>Contact: 9346386277</p>
+      <p><small>Distance: 3.2 km</small></p>
+      <button class="request-help-btn" aria-label="Request help from City Hospital">Request Help</button>
+    </div>
+    <div class="help-card" tabindex="0" aria-label="Nearest clinic card">
+      <h3>Green Valley Clinic</h3>
+      <p>Contact: +91 91234 56789</p>
+      <p><small>Distance: 5.1 km</small></p>
+      <button class="request-help-btn" aria-label="Request help from Green Valley Clinic">Request Help</button>
+    </div>
+    <div class="help-card" tabindex="0" aria-label="Available ambulance numbers">
+      <h3>Ambulance Numbers</h3>
+      <p>+91 99999 88888</p>
+      <p>+91 88888 77777</p>
+      <button class="request-help-btn" aria-label="Request ambulance help">Request Help</button>
+    </div>
+  </section>
+
+  <!-- Emergency Banner -->
+  <div class="emergency-banner" role="alert">
+    <span style="font-size:1.5rem;vertical-align:middle;">⚠️</span> <span style="vertical-align:middle;">If you are in immediate danger, call your local emergency number now!</span>
+  </div>
+
+  <!-- First Aid Guides -->
+  <section class="first-aid-section" aria-label="First Aid Guides">
+    <h2>First Aid Quick Guides</h2>
+    <div class="first-aid-cards">
+      <div class="first-aid-card" tabindex="0" aria-label="CPR Guide">
+        <img src="https://img.icons8.com/color/96/000000/heart-with-pulse--v2.png" alt="CPR" style="width:56px;height:56px;margin-bottom:0.5rem;"/>
+        <div>CPR (Cardiopulmonary Resuscitation)</div>
+        <p style="font-size:0.95rem;font-weight:500;margin-top:0.5rem;">Push hard and fast in the center of the chest. Call for help!</p>
+      </div>
+      <div class="first-aid-card" tabindex="0" aria-label="Bleeding Guide">
+        <img src="https://img.icons8.com/color/96/000000/bandage.png" alt="Bleeding" style="width:56px;height:56px;margin-bottom:0.5rem;"/>
+        <div>Bleeding</div>
+        <p style="font-size:0.95rem;font-weight:500;margin-top:0.5rem;">Apply pressure with a clean cloth. Elevate the wound if possible.</p>
+      </div>
+      <div class="first-aid-card" tabindex="0" aria-label="Burns Guide">
+        <img src="https://img.icons8.com/color/96/000000/fire-element.png" alt="Burns" style="width:56px;height:56px;margin-bottom:0.5rem;"/>
+        <div>Burns</div>
+        <p style="font-size:0.95rem;font-weight:500;margin-top:0.5rem;">Cool the burn under running water for 10+ minutes. Do not apply ice.</p>
+      </div>
+      <div class="first-aid-card" tabindex="0" aria-label="Fractures Guide">
+        <img src="https://img.icons8.com/color/96/000000/broken-bone.png" alt="Fractures" style="width:56px;height:56px;margin-bottom:0.5rem;"/>
+        <div>Fractures</div>
+        <p style="font-size:0.95rem;font-weight:500;margin-top:0.5rem;">Immobilize the area. Avoid moving the injured limb. Seek help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Emergency Info -->
+  <div class="patient-info" aria-label="Patient Emergency Info">
+    <h2>My Emergency Info</h2>
+    <p><strong>Name:</strong> John Doe</p>
+    <p><strong>Blood Group:</strong> O+</p>
+    <p><strong>Allergies:</strong> Penicillin</p>
+    <p><strong>Emergency Contact:</strong> +91 90000 11111</p>
+    <p><strong>Medical Conditions:</strong> Asthma</p>
+  </div>
+
+  <!-- Support & Community -->
+  <div class="support-community" aria-label="Support and Community">
+    <div class="support-card">
+      <h3>24x7 Helpline</h3>
+      <p>📞 112 (India Emergency)</p>
+      <p>📞 108 (Ambulance)</p>
+      <p>📞 100 (Police)</p>
+    </div>
+    <div class="support-card">
+      <h3>Mental Health Support</h3>
+      <p>🧠 <a href="https://www.vandrevalafoundation.com/" target="_blank" style="color:#00796b;">Vandrevala Foundation</a></p>
+      <p>📞 9152987821</p>
+    </div>
+    <div class="support-card">
+      <h3>Community Groups</h3>
+      <p>🤝 <a href="https://www.reddit.com/r/india/" target="_blank" style="color:#00796b;">Reddit India</a></p>
+      <p>💬 <a href="https://www.facebook.com/groups/indianhealthcare/" target="_blank" style="color:#00796b;">Healthcare FB Group</a></p>
+    </div>
+  </div>
+
+  <!-- AI Chatbot Floating Button & Popup -->
+  <div id="chatbot" tabindex="0" aria-label="Open Emergency Chatbot" title="Ask for help">
+    🤖
+  </div>
+  <div id="chatbot-popup" aria-modal="true" role="dialog" aria-label="Emergency Chatbot">
+    <textarea id="chatbot-input" placeholder="Type your emergency question..." aria-label="Chatbot input"></textarea>
+    <button id="chatbot-send">Send</button>
+    <div id="chatbot-response"></div>
+  </div>
+
+</main>
+
+<script>
+// Floating Chatbot logic
+const chatbotBtn = document.getElementById('chatbot');
+const chatbotPopup = document.getElementById('chatbot-popup');
+const chatbotSend = document.getElementById('chatbot-send');
+const chatbotInput = document.getElementById('chatbot-input');
+const chatbotResponse = document.getElementById('chatbot-response');
+
+chatbotBtn.addEventListener('click', () => {
+  chatbotPopup.classList.toggle('show');
+  if (chatbotPopup.classList.contains('show')) chatbotInput.focus();
+});
+
+chatbotSend.addEventListener('click', () => {
+  const q = chatbotInput.value.trim();
+  if (!q) return;
+  chatbotResponse.textContent = 'Thinking...';
+  setTimeout(() => {
+    chatbotResponse.textContent = 'For emergencies, call 112 or your local helpline. For first aid, see the guides above.';
+  }, 1200);
+});
+
+chatbotInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    chatbotSend.click();
+  }
+});
+</script>
+
+</body>
+</html>

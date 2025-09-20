@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Contact AIDNET</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+	<style>
+		body {
+			margin: 0;
+			font-family: 'Poppins', sans-serif;
+			background: linear-gradient(135deg, #f8fbfd 60%, #e0f7fa 100%);
+			color: #1a2a33;
+			min-height: 100vh;
+		}
+		.hero {
+			background: linear-gradient(120deg, #43a047 60%, #1976d2 100%);
+			color: white;
+			text-align: center;
+			padding: 3.5rem 1.5rem 2.5rem 1.5rem;
+			position: relative;
+			overflow: hidden;
+		}
+		.hero h1 {
+			font-size: 2.5rem;
+			font-weight: 700;
+			margin-bottom: 0.7rem;
+			letter-spacing: 1px;
+		}
+		.hero p {
+			font-size: 1.18rem;
+			font-weight: 500;
+			margin-bottom: 0.5rem;
+		}
+		.hero-icons {
+			position: absolute;
+			right: 2vw;
+			top: 1.2rem;
+			opacity: 0.13;
+			font-size: 4rem;
+			pointer-events: none;
+		}
+		.container {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 2rem 1.5rem 3rem 1.5rem;
+			display: flex;
+			gap: 2.5rem;
+			flex-wrap: wrap;
+			align-items: flex-start;
+		}
+		.contact-form {
+			flex: 2 1 350px;
+			background: #fff;
+			border-radius: 18px;
+			box-shadow: 0 8px 32px rgba(67,160,71,0.13);
+			padding: 2.2rem 2rem 2rem 2rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.2rem;
+			animation: fadeInUp 1.1s;
+		}
+		.contact-form label {
+			font-weight: 600;
+			color: #1976d2;
+			margin-bottom: 0.3rem;
+			display: block;
+		}
+		.contact-form input, .contact-form textarea {
+			width: 100%;
+			padding: 0.8rem 1rem;
+			border-radius: 10px;
+			border: 1.5px solid #b2dfdb;
+			font-size: 1rem;
+			font-family: inherit;
+			margin-bottom: 0.5rem;
+			outline: none;
+			transition: border 0.2s;
+			background: #f8fbfd;
+			resize: none;
+		}
+		.contact-form input:focus, .contact-form textarea:focus {
+			border: 1.5px solid #1976d2;
+		}
+		.contact-form textarea {
+			min-height: 100px;
+			max-height: 220px;
+		}
+		.send-btn {
+			background: linear-gradient(90deg, #43a047 60%, #1976d2 100%);
+			color: #fff;
+			border: none;
+			border-radius: 30px;
+			padding: 0.8rem 2.2rem;
+			font-weight: 700;
+			font-size: 1.1rem;
+			cursor: pointer;
+			align-self: flex-start;
+			box-shadow: 0 4px 16px rgba(67,160,71,0.13);
+			transition: background 0.2s, transform 0.2s;
+			letter-spacing: 0.5px;
+			position: relative;
+			overflow: hidden;
+			margin-top: 0.5rem;
+			animation: fadeInUp 1.3s;
+		}
+		.send-btn:hover {
+			background: linear-gradient(90deg, #1976d2 60%, #43a047 100%);
+			transform: scale(1.07);
+			animation: bounce 0.4s;
+		}
+		@keyframes bounce {
+			0% { transform: scale(1); }
+			30% { transform: scale(1.12); }
+			60% { transform: scale(0.97); }
+			100% { transform: scale(1.07); }
+		}
+		.confirmation {
+			display: none;
+			background: #e3f2fd;
+			color: #1976d2;
+			font-weight: 700;
+			border-radius: 12px;
+			padding: 1rem 1.2rem;
+			margin-bottom: 1rem;
+			box-shadow: 0 4px 16px #1976d233;
+			animation: fadeInDown 0.7s;
+			text-align: center;
+		}
+		@keyframes fadeInUp {
+			from { opacity: 0; transform: translateY(30px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		@keyframes fadeInDown {
+			from { opacity: 0; transform: translateY(-30px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		.contact-info {
+			flex: 1 1 260px;
+			background: #fff;
+			border-radius: 18px;
+			box-shadow: 0 8px 32px rgba(33,150,243,0.10);
+			padding: 2rem 1.5rem 1.5rem 1.5rem;
+			margin-top: 0.5rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.2rem;
+			animation: fadeInUp 1.3s;
+		}
+		.info-item {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			font-size: 1.08rem;
+			font-weight: 600;
+			color: #1976d2;
+			transition: color 0.2s, transform 0.2s;
+			cursor: pointer;
+		}
+		.info-item:hover .info-icon {
+			color: #43a047;
+			transform: scale(1.18) rotate(-8deg);
+		}
+		.info-icon {
+			font-size: 1.7rem;
+			color: #1976d2;
+			transition: color 0.2s, transform 0.2s;
+		}
+		.support-hours {
+			background: #e0f2f1;
+			color: #00796b;
+			border-radius: 12px;
+			padding: 1rem 1.2rem;
+			font-weight: 700;
+			text-align: center;
+			font-size: 1.08rem;
+			margin-bottom: 0.5rem;
+			box-shadow: 0 2px 8px #43a04722;
+		}
+		.faq-links {
+			margin: 1.2rem 0 0.5rem 0;
+			text-align: center;
+		}
+		.faq-links a {
+			color: #1976d2;
+			font-weight: 600;
+			text-decoration: underline;
+			margin: 0 0.7rem;
+			transition: color 0.2s;
+		}
+		.faq-links a:hover {
+			color: #43a047;
+		}
+		.social-icons {
+			display: flex;
+			gap: 1.2rem;
+			justify-content: center;
+			margin-top: 0.7rem;
+		}
+		.social-icon {
+			font-size: 1.7rem;
+			color: #1976d2;
+			background: #e3f2fd;
+			border-radius: 50%;
+			width: 38px;
+			height: 38px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: background 0.2s, color 0.2s, transform 0.2s;
+			cursor: pointer;
+		}
+		.social-icon:hover {
+			background: #43a047;
+			color: #fff;
+			transform: scale(1.13);
+		}
+		.map-embed {
+			width: 100%;
+			border-radius: 14px;
+			margin-top: 1.2rem;
+			box-shadow: 0 4px 16px #1976d233;
+			border: none;
+			min-height: 180px;
+			height: 220px;
+		}
+		@media (max-width: 900px) {
+			.container {
+				flex-direction: column;
+				gap: 1.5rem;
+			}
+			.contact-info {
+				max-width: 100vw;
+				min-width: 0;
+				margin-top: 2.5rem;
+			}
+		}
+		@media (max-width: 600px) {
+			.hero h1 {
+				font-size: 2rem;
+			}
+			.container {
+				padding: 1rem 0.2rem 2rem 0.2rem;
+			}
+			.contact-form, .contact-info {
+				padding: 1.2rem 0.7rem 1rem 0.7rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<section class="hero">
+		<h1>Get in Touch with AIDNET</h1>
+		<p>We’re here to listen, support, and improve healthcare together.</p>
+		<div class="hero-icons">🩺💬💊💉</div>
+	</section>
+	<div class="container">
+		<form class="contact-form" id="contactForm" autocomplete="off">
+			<div class="confirmation" id="confirmation">Thanks for contacting AIDNET! We’ll get back to you soon.</div>
+			<label for="name">Full Name</label>
+			<input type="text" id="name" name="name" required placeholder="Your Name" />
+			<label for="email">Email Address</label>
+			<input type="email" id="email" name="email" required placeholder="you@email.com" />
+			<label for="subject">Subject</label>
+			<input type="text" id="subject" name="subject" required placeholder="Subject" />
+			<label for="message">Message</label>
+			<textarea id="message" name="message" required placeholder="Type your message..."></textarea>
+			<button type="submit" class="send-btn">Send Message</button>
+		</form>
+		<aside class="contact-info">
+			<div class="support-hours">Available: Mon–Sat, 9AM – 8PM</div>
+			<div class="info-item"><span class="info-icon">📍</span> Address: AIDNET HQ, Rural Healthcare Innovation Lab, India</div>
+			<div class="info-item"><span class="info-icon">📞</span> Phone: 9346386277</div>
+			<div class="info-item"><span class="info-icon">📧</span> Email: devivaraprasda1350m@gmail.com</div>
+			<div class="faq-links">Before you contact, check <a href="#" tabindex="0">FAQs</a></div>
+			<div class="social-icons">
+				<span class="social-icon" title="Facebook">&#x1F426;</span>
+				<span class="social-icon" title="LinkedIn">&#x1F465;</span>
+				<span class="social-icon" title="Twitter">&#x1F426;</span>
+			</div>
+			<iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.0123456789!2d78.1234567!3d19.1234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcd1234567890ab%3A0xabcdefabcdefabcd!2sVillage%2C%20India!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+		</aside>
+	</div>
+	<script>
+		// Fade-in on scroll
+		document.querySelectorAll('.contact-form, .contact-info').forEach(el => {
+			el.style.opacity = 0;
+			el.style.transform = 'translateY(40px)';
+		});
+		function fadeInOnScroll() {
+			document.querySelectorAll('.contact-form, .contact-info').forEach(el => {
+				const rect = el.getBoundingClientRect();
+				if (rect.top < window.innerHeight - 60) {
+					el.style.transition = 'opacity 0.7s, transform 0.7s';
+					el.style.opacity = 1;
+					el.style.transform = 'translateY(0)';
+				}
+			});
+		}
+		window.addEventListener('scroll', fadeInOnScroll);
+		window.addEventListener('DOMContentLoaded', fadeInOnScroll);
+
+		// Contact form logic
+		const form = document.getElementById('contactForm');
+		const confirmation = document.getElementById('confirmation');
+		form.onsubmit = function(e) {
+			e.preventDefault();
+			// Dummy: store in localStorage
+			const data = {
+				name: form.name.value,
+				email: form.email.value,
+				subject: form.subject.value,
+				message: form.message.value,
+				time: new Date().toISOString()
+			};
+			let msgs = JSON.parse(localStorage.getItem('aidnet_contact_msgs')||'[]');
+			msgs.push(data);
+			localStorage.setItem('aidnet_contact_msgs', JSON.stringify(msgs));
+			form.reset();
+			confirmation.style.display = 'block';
+			setTimeout(()=>{ confirmation.style.display = 'none'; }, 3500);
+		};
+	</script>
+</body>
+</html>
+.

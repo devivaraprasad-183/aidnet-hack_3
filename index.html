@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AIDNET - Healthcare Access for Everyone</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  /* Reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #00796b 0%, #2196f3 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  a { color: #ff9800; text-decoration: none; transition: color 0.3s; }
+  a:hover, a:focus { color: #fff176; text-decoration: underline; outline: none; }
+  /* Navbar */
+  header {
+    background: linear-gradient(90deg, #004d40 80%, #ff9800 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    position: sticky; top: 0; z-index: 1000;
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 60px;
+  }
+  nav ul {
+  margin-left: auto;
+  padding-right: 4.5rem;
+  }
+  }
+  .logo {
+  margin-right: 2.5rem;
+  margin-left: 0;
+  padding-left: 0;
+  }
+  }
+  }
+  .logo {
+    font-weight: 800; font-size: 2.1rem; letter-spacing: 2px;
+    color: #fff176; user-select: none; text-shadow: 1px 2px 8px #004d40;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    color: #fff;
+  }
+  nav ul li a:hover, nav ul li a:focus {
+    color: #ff9800;
+  }
+  /* Dropdown styles */
+  :root {
+    --primary: #1976d2;
+    --background: #e3f2fd;
+  }
+  .dropdown {
+    position: relative;
+  }
+  .dropbtn {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(25,118,210,0.12);
+    border-radius: 8px;
+    padding: 1rem 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    top: 110%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dropdown:hover .dropdown-content,
+  .dropdown:focus-within .dropdown-content {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.3s;
+  }
+  .dropdown-content a {
+    display: block;
+    color: var(--primary) !important;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeInItem 0.5s forwards;
+    animation-delay: var(--delay, 0s);
+  }
+  .dropdown-content a:nth-child(1) { --delay: 0.1s; }
+  .dropdown-content a:nth-child(2) { --delay: 0.2s; }
+  .dropdown-content a:nth-child(3) { --delay: 0.3s; }
+  .dropdown-content a:hover {
+    background: var(--background);
+    color: #ffb300 !important;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeInItem {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Hero */
+  .hero {
+    background: linear-gradient(120deg, #2196f3 60%, #ff9800 100%);
+    color: #fff; border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(33,150,243,0.18);
+    margin: 2.5rem auto 2rem auto; padding: 3.5rem 2rem 3rem 2rem;
+    max-width: 1200px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 80% 20%, #fff17633 0%, transparent 70%);
+    z-index: 0;
+  }
+  .hero-text { max-width: 600px; position: relative; z-index: 1; }
+  .hero-text h1 {
+    font-size: 3.2rem; font-weight: 900; margin-bottom: 1.2rem; line-height: 1.1;
+    background: linear-gradient(90deg, #fff176 40%, #2196f3 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-buttons { margin-top: 2.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff9800 60%, #2196f3 100%);
+    border: none; color: #fff; padding: 0.95rem 2.4rem; font-size: 1.15rem; font-weight: 700;
+    border-radius: 40px; cursor: pointer; box-shadow: 0 8px 24px #ff980080;
+    transition: background 0.4s, box-shadow 0.4s, transform 0.2s;
+    text-shadow: 0 2px 8px #004d40;
+    outline: none;
+  }
+  .btn-primary:hover, .btn-primary:focus {
+    background: #fff176;
+    color: #004d40;
+    border: 2px solid #2196f3;
+    box-shadow: 0 12px 32px #2196f380;
+    transform: scale(1.06);
+  }
+  .btn-secondary {
+    background: transparent; border: 2px solid #fff176; color: #fff176;
+    padding: 0.7rem 2rem; font-size: 1.05rem; font-weight: 700; border-radius: 40px;
+    cursor: pointer; transition: background 0.3s, color 0.3s, border 0.3s;
+  }
+  .btn-secondary:hover, .btn-secondary:focus {
+  background: #fff176;
+  color: #004d40;
+  border-color: #2196f3;
+  transform: scale(1.06);
+  }
+  /* Hero Illustration */
+  .hero-illustration {
+    flex: 1;
+    max-width: 500px;
+    position: relative;
+  }
+  .hero-illustration svg {
+    width: 100%;
+    height: auto;
+    animation: float 6s ease-in-out infinite;
+    filter: drop-shadow(0 8px 24px #2196f3aa);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  /* Features */
+  .features {
+    background: linear-gradient(120deg, #fffde7 60%, #e3f2fd 100%); color: #004d40; padding: 4rem 1.5rem;
+  }
+  .features .container {
+    max-width: 1100px;
+  }
+  .features h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+  }
+  .feature-cards {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .feature-card {
+    background: #fff; border-radius: 18px; padding: 2.2rem; flex: 1 1 250px; max-width: 280px;
+    box-shadow: 0 10px 32px #2196f340; text-align: center; transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer; border: 2px solid #ff9800; position: relative;
+  }
+  .feature-card:hover, .feature-card:focus-within {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 16px 40px #ff980080;
+    border-color: #2196f3;
+    outline: none;
+  }
+  .feature-icon { font-size: 3.5rem; margin-bottom: 1rem; color: #2196f3; }
+  .feature-card h3 { font-weight: 700; margin-bottom: 0.8rem; color: #ff9800; }
+  .feature-card p { font-size: 1rem; color: #1565c0; }
+  /* Why Choose Us */
+  .why-choose {
+    background: linear-gradient(135deg, #2196f3 60%, #004d40 100%); color: #fff; padding: 4rem 1.5rem;
+  }
+  .why-choose .container {
+    max-width: 1100px;
+  }
+  .why-choose h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+  }
+  .benefits {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .benefit {
+    flex: 1 1 220px;
+    max-width: 260px;
+    text-align: center;
+  }
+  .benefit-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #fff176;
+    transition: color 0.3s;
+  }
+  .benefit:hover .benefit-icon, .benefit:focus-within .benefit-icon {
+    color: #ff9800;
+    outline: none;
+  }
+  .benefit h3 {
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: #fff176;
+  }
+  .benefit p {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #e3f2fd;
+  }
+  /* About Preview */
+  .about-preview {
+    background: #fffde7; color: #004d40; padding: 4rem 1.5rem; text-align: center;
+  }
+  .about-preview h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: #ff9800;
+  }
+  .about-preview p {
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    font-size: 1.1rem;
+  }
+  .about-preview .btn-primary {
+    padding: 0.95rem 3.2rem;
+    font-size: 1.2rem;
+  }
+  /* Footer */
+  footer {
+    background: #00251a;
+    color: #fff176;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  footer a {
+    color: #ff9800;
+    margin: 0 0.5rem;
+    font-size: 1.3rem;
+    vertical-align: middle;
+    transition: color 0.3s;
+  }
+  footer a:hover, footer a:focus {
+    color: #2196f3;
+    outline: none;
+  }
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; text-align: center; }
+    .hero-illustration { max-width: 350px; margin-top: 2rem; }
+    .feature-cards { flex-direction: column; align-items: center; }
+    .benefits { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Primary Navigation">
+      <div class="logo" tabindex="0" aria-label="AIDNET logo">AIDNET</div>
+      <ul>
+        <li><a href="home_main.html" tabindex="0">Home</a></li>
+        <li><a href="aboutus.html" tabindex="0">About</a></li>
+        <li><a href="contact.html" tabindex="0">Contact</a></li>
+          <li class="dropdown">
+            <a href="#services" class="dropbtn" tabindex="0">Services</a>
+            <div class="dropdown-content">
+              <a href="prescription.html">Prescription</a>
+              <a href="medicine.html">Medicine Store</a>
+              <a href="emergency.html">Emergency</a>
+              <a href="article.html">Articles</a>
+              <a href="chatbot.html">Healthcare/Medical tips</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a class="dropbtn" tabindex="0">Login</a>
+            <div class="dropdown-content">
+              <a href="guest.html">User</a>
+              <a href="patient.html">patient</a>
+              <a href="doctorlogin.html">Doctor</a>
+            </div>
+          </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Hero Section">
+  <div class="hero-text">
+    <h1>Healthcare Access for Everyone, Everywhere</h1>
+    <div class="hero-buttons">
+      <a href="patient.html" class="btn-primary" aria-label="Join as Patient">Join as Patient</a>
+      <a href="doctorlogin.html" class="btn-primary" aria-label="Join as Doctor">Join as Doctor</a>
+      <a href="guest.html" class="btn-secondary" aria-label="Explore as Guest">Guest Explore</a>
+    </div>
+  </div>
+
+</section>
+
+<section class="features" aria-label="Features Section">
+  <h2>How AIDNET Works</h2>
+  <div class="feature-cards">
+    <article class="feature-card" tabindex="0" aria-labelledby="feature1-title">
+      <div class="feature-icon" aria-hidden="true">📝</div>
+      <h3 id="feature1-title">Easy Signup</h3>
+      <p>Patients and doctors can quickly create accounts to start using AIDNET’s services.</p>
+    </article>
+    <article class="feature-card" tabindex="0" aria-labelledby="feature2-title">
+      <div class="feature-icon" aria-hidden="true">💊</div>
+      <h3 id="feature2-title">Doctors Upload Prescriptions</h3>
+      <p>Certified doctors upload prescriptions digitally for easy access and reuse.</p>
+    </article>
+    <article class="feature-card" tabindex="0" aria-labelledby="feature3-title">
+      <div class="feature-icon" aria-hidden="true">🌍</div>
+      <h3 id="feature3-title">Patients Access Anywhere</h3>
+      <p>Patients can view their medical history and prescriptions anytime, anywhere.</p>
+    </article>
+    <article class="feature-card" tabindex="0" aria-labelledby="feature4-title">
+      <div class="feature-icon" aria-hidden="true">📦</div>
+      <h3 id="feature4-title">Order Medicines</h3>
+      <p>Order medicines easily through the platform or via IVR without internet.</p>
+    </article>
+  </div>
+</section>
+
+<section class="why-choose" aria-label="Why Choose Us Section">
+  <h2>Why Choose AIDNET?</h2>
+  <div class="benefits">
+    <article class="benefit" tabindex="0" aria-labelledby="benefit1-title">
+      <div class="benefit-icon" aria-hidden="true">♿</div>
+      <h3 id="benefit1-title">Accessibility</h3>
+      <p>Designed for rural areas with limited internet, including IVR support.</p>
+    </article>
+    <article class="benefit" tabindex="0" aria-labelledby="benefit2-title">
+      <div class="benefit-icon" aria-hidden="true">⚙️</div>
+      <h3 id="benefit2-title">Simplicity</h3>
+      <p>User-friendly interface for patients and doctors of all literacy levels.</p>
+    </article>
+    <article class="benefit" tabindex="0" aria-labelledby="benefit3-title">
+      <div class="benefit-icon" aria-hidden="true">🔒</div>
+      <h3 id="benefit3-title">Security</h3>
+      <p>Secure storage of medical data with privacy-first design.</p>
+    </article>
+    <article class="benefit" tabindex="0" aria-labelledby="benefit4-title">
+      <div class="benefit-icon" aria-hidden="true">⚡</div>
+      <h3 id="benefit4-title">Efficiency</h3>
+      <p>Streamlined prescription management and medicine ordering process.</p>
+    </article>
+  </div>
+</section>
+
+<section class="about-preview" aria-label="About Preview Section">
+  <h2>About AIDNET</h2>
+  <p>AIDNET is a healthcare platform dedicated to bridging the gap between rural patients and medical providers through innovative technology and accessible services.</p>
+  <button class="btn-primary" id="readMoreBtn" aria-label="Read full About Us page">Read More</button>
+</section>
+
+<footer>
+  <p>Contact us: <a href="mailto:devivaraprasda1350m@gmail.com" aria-label="Email devivaraprasda1350m@gmail.com">devivaraprasda1350m@gmail.com</a> | Phone: <a href="tel:+919346386277" aria-label="Call 9346386277">9346386277</a></p>
+  <p>
+    <a href="#" aria-label="Facebook" title="Facebook" tabindex="0">📘</a>
+    <a href="#" aria-label="Twitter" title="Twitter" tabindex="0">🐦</a>
+    <a href="#" aria-label="LinkedIn" title="LinkedIn" tabindex="0">🔗</a>
+  </p>
+  <p>© 2024 AIDNET. All rights reserved.</p>
+</footer>
+
+<script>
+  // Animate hero buttons on load
+  window.addEventListener('load', () => {
+    const buttons = document.querySelectorAll('.hero-buttons button');
+    buttons.forEach((btn, i) => {
+      btn.style.opacity = 0;
+      btn.style.transform = 'translateY(20px)';
+      setTimeout(() => {
+        btn.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        btn.style.opacity = 1;
+        btn.style.transform = 'translateY(0)';
+      }, i * 200 + 300);
+    });
+  });
+
+  // Read More button redirects to About Us page
+  document.getElementById('readMoreBtn').addEventListener('click', () => {
+    window.location.href = 'aboutus.html';
+  });
+</script>
+</body>
+</html>
